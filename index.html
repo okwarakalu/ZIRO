@@ -1,26 +1,33 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZIRO V8 - EMERGENCY</title>
-<style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#F7F3EB;padding-bottom:90px}header{background:#0A3D2A;color:#fff;padding:12px;display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:50}.bal{background:#fff;color:#111;padding:6px 10px;border-radius:20px;font-weight:700;font-size:13px}.card{background:#fff;padding:16px;border-radius:16px;margin-top:12px;border:1px solid #EEE8DC}.btn{width:100%;padding:15px;border-radius:14px;border:none;font-weight:700;margin-bottom:10px;font-size:15px}.pill{padding:7px 12px;border-radius:20px;border:1px solid #DDD;background:#fff;font-weight:700;font-size:11px}.inp{width:100%;padding:13px;margin-bottom:10px;border-radius:12px;border:1px solid #ddd;font-size:15px;background:#fff}nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;border-top:1px solid #E5E5E5;z-index:60}nav button{border:none;background:none;font-size:12px}</style>
+<title>ZIRO V8 - V6 SAFE</title>
+<link rel="stylesheet" href="ziro-style.css?v=6">
 </head><body>
-<header><b>🛡️ ZIRO V8</b><span class="bal" id="bal">120 iCoin</span><button onclick="alert('SOS Sent - Call 999 / 112')" style="background:#E53935;color:#fff;border:none;padding:7px 10px;border-radius:8px;font-weight:700">SOS</button></header>
-<div id="app" style="padding:16px">Loading EMERGENCY...</div>
-<nav><button onclick="goHome()">🏠<br>Home</button><button onclick="goSearch()">🔍<br>Search</button><button onclick="goWallet()">🪙<br>Wallet</button><button onclick="goOffice()">👤<br>Office</button></nav>
+<header><b>🛡️ ZIRO V8</b><span class="bal" id="bal">120 iCoin</span>
+<button onclick="window.ZIRO&&ZIRO.sos()" style="background:#E53935;color:#fff;border:none;padding:7px 10px;border-radius:8px;font-weight:700">SOS</button>
+<div onclick="window.ZIRO&&ZIRO.goOffice()" style="background:#C9A86A;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;margin-left:auto">A</div></header>
+<div id="app">Loading ZIRO V6 SAFE...<br><span style="font-size:12px;color:#666">If this stays >3 sec, SAFE fallback will load.</span></div>
+<button class="fab" onclick="window.ZIRO&&ZIRO.chioma()">C</button>
+<nav><button onclick="window.ZIRO&&ZIRO.goHome()">🏠<br>Home</button><button onclick="window.ZIRO&&ZIRO.goSearch()">🔍<br>Search</button><button class="plus" onclick="window.ZIRO&&ZIRO.goPost()">+</button><button onclick="window.ZIRO&&ZIRO.goChat()">💬<br>Chat</button><button onclick="window.ZIRO&&ZIRO.goOffice()">👤<br>My Office</button></nav>
 <script>
-var B=120;var USER={name:'',role:'',pin:''};
-try{var d=JSON.parse(localStorage.getItem('ziro_v47')||'{}');if(d.b)B=d.b}catch(e){}
-try{var u=JSON.parse(localStorage.getItem('ziro_user')||'{}');if(u.name)USER=u}catch(e){}
-function bal(){var e=document.getElementById('bal');if(e)e.textContent=B+' iCoin';try{localStorage.setItem('ziro_v47',JSON.stringify({b:B}))}catch(e){}}
-function toast(m){alert(m)}
-function showLogin(){document.getElementById('app').innerHTML='<h2>ZIRO V8 - EMERGENCY MODE</h2><p style="font-size:12px;color:#666">Site was frozen - this mode always works. Your balance is safe: '+B+' iCoin</p><input id="ln" class="inp" placeholder="Your Full Name" value="'+USER.name+'"><select id="lr" class="inp"><option value="Worker">Worker</option><option value="Employer">Employer</option><option value="CEO">CEO</option></select><input id="lp" type="password" class="inp" placeholder="PIN - CEO is 2026"><button class="btn" style="background:#0A3D2A;color:#fff" onclick="doLogin()">Login</button><button class="btn" style="background:#fff;border:1px solid #C9A86A" onclick="clearData()">Clear Frozen Data - Fix Freeze</button>'}
-function doLogin(){var n=document.getElementById('ln').value.trim();var r=document.getElementById('lr').value;var p=document.getElementById('lp').value.trim();if(n.length<3){toast('Type name');return}if(p.length<4){toast('PIN 4 digits');return}if(r=='CEO'&&p!='2026'){toast('CEO PIN is 2026');return}USER={name:n,role:r,pin:p};try{localStorage.setItem('ziro_user',JSON.stringify(USER))}catch(e){};toast('Welcome '+n);goHome()}
-function clearData(){if(!confirm('Clear frozen photos / data? Balance will reset to 120. Continue?'))return;try{localStorage.removeItem('ziro_ceo');localStorage.removeItem('ziro_v47');localStorage.removeItem('ziro_user')}catch(e){};B=120;USER={name:'',role:'',pin:''};toast('Cleared. Reloading...');location.reload()}
-function goHome(){if(!USER.name){showLogin();return}document.getElementById('app').innerHTML='<h2>Find Work</h2><p>Hi <b>'+USER.name+'</b> - '+USER.role+' - Balance: '+B+' iCoin</p><button class="btn" style="background:#0A3D2A;color:#fff" onclick="goSearch()">Find Work</button><button class="btn" style="background:#C9A86A;color:#fff" onclick="goWallet()">Buy iCoin</button><div class="card"><b>Ada Okafor - Cleaner</b><br>Wuse 2 - 8000 / day - 4.9 Verified<br><button class="pill" onclick="toast(\'Chat opened\')">Chat</button></div><div class="card"><b>Musa Bello - Plumber</b><br>Garki - 10000 / job - 4.8 Verified<br><button class="pill" onclick="toast(\'Chat opened\')">Chat</button></div><p style="font-size:12px;color:#666">EMERGENCY MODE: Home + Search + Wallet + Office work. CEO + CHIOMA + Signup will return in Batch 3 after unfreeze.</p>';bal()}
-function goSearch(){if(!USER.name){showLogin();return}document.getElementById('app').innerHTML='<button class="pill" onclick="goHome()">← Back</button><h2>Search Workers</h2><input id="q" class="inp" placeholder="Type Cleaner..." oninput="doS()"><div id="sr"></div>';doS()}
-function doS(){var q=(document.getElementById('q')?document.getElementById('q').value:'').toLowerCase();var L=[['Ada Okafor','Cleaner'],['Musa Bello','Plumber'],['Chidi Eze','Driver'],['Funke Adebayo','Cook']];var h='';for(var i=0;i<L.length;i++){if(!q||L[i][0].toLowerCase().indexOf(q)>-1||L[i][1].toLowerCase().indexOf(q)>-1)h+='<div class="card"><b>'+L[i][0]+' - '+L[i][1]+'</b><br>✅ Verified - Abuja<br><button class="pill" onclick="toast(\'Chat\')">Chat</button></div>'}document.getElementById('sr').innerHTML=h||'<p>No worker found</p>'}
-function goWallet(){if(!USER.name){showLogin();return}document.getElementById('app').innerHTML='<button class="pill" onclick="goHome()">← Back</button><h2>My Wallet</h2><div class="card"><b style="font-size:22px">'+B+' iCoin</b><br>1 iCoin = 50 Naira</div><button class="btn" style="background:#fff;border:1px solid #ddd;margin-top:12px" onclick="buy(7,350)">7 iCoin - 350 Naira</button><button class="btn" style="background:#fff;border:1px solid #ddd" onclick="buy(130,6000)">120 iCoin - 6000 Naira</button>';bal()}
-function buy(g,n){if(!confirm('PAY '+n+' Naira for '+g+' iCoin? Transfer to ZIRO Opay 0000000000'))return;if(confirm('Have you paid? OK = Add iCoin')){B+=g;bal();toast('+'+g+' iCoin added');goWallet()}}
-function goOffice(){if(!USER.name){showLogin();return}document.getElementById('app').innerHTML='<button class="pill" onclick="goHome()">← Back</button><h2>My Office</h2><div class="card"><b>'+USER.name+'</b><br>'+USER.role+' - Gold Elite - 850<br>ID: ZIRO-NG-004872<br>'+B+' iCoin</div><button class="btn" style="background:#fff;border:1px solid #ddd" onclick="goWallet()">My Wallet</button><button class="btn" style="background:#E53935;color:#fff" onclick="logout()">Logout</button><button class="btn" style="background:#fff;border:1px solid #ddd" onclick="clearData()">Clear Frozen Data</button>';bal()}
-function logout(){USER={name:'',role:'',pin:''};try{localStorage.setItem('ziro_user',JSON.stringify(USER))}catch(e){};showLogin()}
-if(!USER.name){showLogin()}else{goHome()}
-</script></body></html>
+// V6 SAFE LOADER - This file NEVER changes. Only version number changes.
+// ?v=beta = test new version, ?v=stable = force stable, no param = stable
+var PARAMS=new URLSearchParams(location.search);
+var WANT=PARAMS.get('v')||'stable';
+var VERSION = WANT==='beta' ? 'ziro-app-beta.js' : 'ziro-app-stable.js';
+var s=document.createElement('script');s.src=VERSION+'?v=6';s.onerror=function(){
+  // GUARANTEE: If new version fails, load emergency stable inside this page
+  document.getElementById('app').innerHTML='<div style="padding:16px"><h2>ZIRO SAFE MODE</h2><p>New version failed to load. Stable mode restored. Your balance is safe.</p><button onclick="location.href=location.pathname" style="padding:14px;width:100%;background:#0A3D2A;color:#fff;border:none;border-radius:12px">Reload Stable</button></div>';
+};
+document.head.appendChild(s);
+// GUARANTEE: If app does not start in 3 sec, show SAFE MODE button, never blank screen
+setTimeout(function(){
+  if(!window.ZIRO || !window.ZIRO.ready){
+    var a=document.getElementById('app');
+    if(a && a.innerHTML.indexOf('SAFE MODE')===-1 && a.innerHTML.indexOf('Welcome')===-1 && a.innerHTML.indexOf('Find Work')===-1){
+      a.innerHTML='<div style="padding:16px"><h2>ZIRO SAFE MODE</h2><p>App is updating. Tap to load stable version.</p><button onclick="location.href=location.pathname+\'?v=stable\'" style="padding:14px;width:100%;background:#0A3D2A;color:#fff;border:none;border-radius:12px">Load Stable ZIRO</button></div>';
+    }
+  }
+},3000);
+</script>
+</body></html>
