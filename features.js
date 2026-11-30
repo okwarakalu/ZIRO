@@ -394,5 +394,3 @@ function ceoOverride(i) {
 }
 function approvePay(i) {
   var txt = CEO.pend[i];
-  var m = txt.match(/- (\d+) iCoin/);
-  var v = m ? parseInt(m[1]) : 
