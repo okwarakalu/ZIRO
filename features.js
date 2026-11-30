@@ -393,4 +393,188 @@ function ceoOverride(i) {
   goCEO();
 }
 function approvePay(i) {
-  
+
+  var txt = CEO.pend[i];
+  var m = txt.match(/- (\d+) iCoin/);
+  var v = m ? parseInt(m[1]) : 0;
+  if (v > 0) { B += v; CEO.sold += v; }
+  CEO.pend.splice(i, 1);
+  saveCEO();
+  bal();
+  toast("Payment Approved +" + v);
+  goCEO();
+}
+function addWorker() {
+  openModal("ADD Worker", "e.g. Lisa - Cleaner", function(n) {
+    if (!n || n.trim().length < 3) { toast("Type Name - Skill"); return; }
+    CEO.w.push(n.trim());
+    saveCEO();
+    toast("Worker Added");
+    goCEO();
+  });
+}
+function addJob() {
+  openModal("ADD Job", "e.g. Clean flat", function(j) {
+    if (!j || j.trim().length < 3) { toast("Type Job"); return; }
+    CEO.jobs.unshift({ title: j.trim(), desc: "Added by CEO", salary: "0", area: "Abuja", employer: USER.name, applicants: [] });
+    saveCEO();
+    toast("Job Added");
+    goCEO();
+  });
+}
+function addPack() {
+  openModal("ADD iCoin Sale", "e.g. 130", function(p) {
+    var v = parseInt(p);
+    if (!v || v <= 0) { toast("Type number"); return; }
+    CEO.sold += v;
+    saveCEO();
+    toast("+" + v + " recorded");
+    goCEO();
+  });
+}
+function banByIdx(idx) {
+  var w = CEO.w[idx];
+  var nm = w.split(" - ")[0];
+  CEO.bans.push(nm);
+  CEO.w = CEO.w.filter(function(x) { return x.split(" - ")[0] != nm; });
+  saveCEO();
+  toast("Banned: " + nm);
+  goCEO();
+}
+function exportCEO() {
+  var txt = "ZIRO CEO REPORT - Workers: " + getList().length + " - Jobs: " + CEO.jobs.length + " - Errands: " + CEO.errands.length + " - Coins: " + CEO.sold;
+  toast(txt);
+}
+function resetCEO() {
+  CEO = { w: [], j: [], sold: 0, sos: 0, bans: [], d: [0,0,0,0,0,0,0,0], pend: [], log: [], verif: [], bookings: [], jobs: [], errands: [], tickets: [], reports: [], refunds: [], rooms: [], content: [] };
+  saveCEO();
+  goCEO();
+}
+function bookBy(idx) {
+  var L = getList();
+  var w = L[idx];
+  if (!w) return;
+  bookWorker(w[0], w[1]);
+}
+function bookWorker(worker, skill) {
+  wipe();
+  BOOKTMP = { worker: worker, skill: skill };
+  document.getElementById("app").innerHTML =
+    "<button class='pill' onclick='goSearch()'>Back</button><h2>Book " + worker + "</h2><p>" + skill + " - Verified</p>" +
+    "<input id='bjob' class='inp' placeholder='What job?'>" +
+    "<select id='barea' class='inp'><option>Wuse 2</option><option>Garki</option><option>Maitama</option><option>Kubwa</option><option>Lugbe</option><option>Gwarinpa</option></select>" +
+    "<input id='bdate' class='inp' type='date'><input id='bprice' class='inp' placeholder='Price in Naira'>" +
+    "<button class='btn' style='background:#0A3D2A;color:#fff' onclick='confirmBooking()'>Send Booking Request</button>" +
+    "<p style='font-size:12px'>No iCoin for booking. Pay worker directly - No Escrow.</p>";
+}
+function confirmBooking() {
+  var worker = BOOKTMP.worker;
+  var skill = BOOKTMP.skill;
+  var job = document.getElementById("bjob").value.trim();
+  var area = document.getElementById("barea").value;
+  var date = document.getElementById("bdate").value;
+  var price = document.getElementById("bprice").value.trim();
+  if (job.length < 3) { toast("Describe the job"); return; }
+  if (!date) { toast("Pick a date"); return; }
+  if (!price || isNaN(price)) { toast("Enter price"); return; }
+  CEO.bookings.push({ worker: worker, skill: skill, employer: USER.name, job: job, area: area, date: date, price: price, status: "Pending" });
+  saveCEO();
+  toast("Booking Sent!");
+  goBookings();
+}
+function goBookings() {
+  wipe();
+  var h = "";
+  for (var i = 0; i < CEO.bookings.length; i++) {
+    var b = CEO.bookings[i];
+    if (!isCEO() && b.employer != USER.name && b.worker != USER.name) continue;
+    var btns = "";
+    if (b.status == "Pending") {
+      btns += "<button class='pill green' onclick='setBooking(" + i + ",1)'>Accept</button> <button class='pill red' onclick='setBooking(" + i + ",2)'>Reject</button>";
+    } else if (b.status == "Accepted") {
+      btns += "<button class='pill gold' onclick='setBooking(" + i + ",4)'>Mark Done</button>";
+    }
+    h += "<div class='card'><b>" + b.worker + " - " + b.skill + "</b><br>Job: " + b.job + "<br>Employer: " + b.employer + " - " + b.area + " - " + b.date + " - " + b.price + " Naira<br>Status: <b>" + b.status + "</b><br>" + btns + " <button class='pill dark' onclick='goChat()'>Chat</button></div>";
+  }
+  document.getElementById("app").innerHTML = "<button class='pill' onclick='goHome()'>Back</button><h2>My Bookings</h2>" + (h || "<p>No bookings yet.</p><button class='btn' style='background:#0A3D2A;color:#fff' onclick='goSearch()'>Find Worker to Book</button>");
+}
+function setBooking(i, a) {
+  var b = CEO.bookings[i];
+  b.status = a == 1 ? "Accepted" : a == 2 ? "Rejected" : a == 4 ? "Done" : "Cancelled";
+  saveCEO();
+  toast("Booking " + b.status);
+  goBookings();
+}
+function goChat() {
+  wipe();
+  document.getElementById("app").innerHTML =
+    "<button class='pill' onclick='goHome()'>Back</button><h2>Chat</h2>" +
+    "<div class='card'><b>Ada Okafor - Cleaner</b><br>Private Room - Verified</div><div id='msgs'></div>" +
+    "<input id='msg' class='inp' placeholder='Type message...' style='margin-top:10px'>" +
+    "<button class='btn' style='background:#0A3D2A;color:#fff' onclick='sendMsg()'>Send Message</button>" +
+    "<button class='btn' style='background:#E53935;color:#fff' onclick='sos()'>SOS</button>";
+}
+function sendMsg() {
+  var e = document.getElementById("msg");
+  if (!e.value) return;
+  document.getElementById("msgs").innerHTML += "<div class='card' style='text-align:right;background:#0A3D2A;color:#fff'>" + e.value + "</div>";
+  e.value = "";
+  toast("Message sent");
+}
+function chioma() {
+  var old = document.getElementById("sheet");
+  if (old) old.remove();
+  var sh = document.createElement("div");
+  sh.id = "sheet";
+  sh.style.cssText = "position:fixed;left:0;right:0;bottom:0;top:0;background:#F7F3EB;z-index:999;display:flex;flex-direction:column";
+  sh.innerHTML =
+    "<div style='background:#0A3D2A;color:#fff;padding:14px;display:flex;gap:12px;align-items:center'><div style='width:48px;height:48px;border-radius:50%;background:#C9A86A;display:flex;align-items:center;justify-content:center;font-size:26px'>C</div><div style='flex:1'><b>CHIOMA</b><br><span style='font-size:12px'>Online - Hausa | Igbo | Yoruba | English</span></div><button onclick='closeSheet()' style='border:none;background:#fff;padding:8px 12px;border-radius:20px'>X</button></div>" +
+    "<div id='cm' style='flex:1;overflow:auto;padding:14px'><div style='background:#fff;padding:12px;border-radius:14px'>Hello! I be CHIOMA.<br>Ask: find worker, post job, buy iCoin, SOS, chat, office, bookings, jobs, errands.</div></div>" +
+    "<div style='background:#fff;padding:10px;display:flex;gap:8px'><input id='ci' placeholder='Type to CHIOMA...' style='flex:1;padding:12px;border-radius:12px;border:1px solid #ddd'><button onclick='chiomaSend()' style='padding:12px 16px;background:#0A3D2A;color:#fff;border:none;border-radius:12px'>Send</button></div>";
+  document.body.appendChild(sh);
+}
+function closeSheet() {
+  var s = document.getElementById("sheet");
+  if (s) s.remove();
+}
+function chiomaSend() {
+  var inp = document.getElementById("ci");
+  if (!inp.value.trim()) return;
+  var q = inp.value;
+  inp.value = "";
+  var low = q.toLowerCase();
+  var box = document.getElementById("cm");
+  box.innerHTML += "<div style='text-align:right;margin-top:10px'><span style='display:inline-block;background:#0A3D2A;color:#fff;padding:10px 12px;border-radius:14px'>" + q + "</span></div>";
+  var ans = "I can help find worker, post job, buy iCoin, SOS, chat, office, bookings, jobs, errands.";
+  var fn = "goHome()";
+  var lbl = "Go Home";
+  if (low.indexOf("errand") > -1) { ans = "Errands: Post 5 iCoin, Accept 2 iCoin, Private Room opens."; fn = "goErrands()"; lbl = "Errands"; }
+  else if (low.indexOf("job") > -1) { ans = "Job Market has vacancies. Apply costs 2 iCoin."; fn = "goJobs()"; lbl = "Job Market"; }
+  else if (low.indexOf("find") > -1 || low.indexOf("worker") > -1) { ans = "I found verified workers."; fn = "goSearch()"; lbl = "See Workers"; }
+  else if (low.indexOf("book") > -1) { ans = "Your bookings are here."; fn = "goBookings()"; lbl = "My Bookings"; }
+  else if (low.indexOf("post") > -1) { ans = "Post Vacancy or Errand is 5 iCoin."; fn = "goPostVacancy()"; lbl = "Post Vacancy"; }
+  else if (low.indexOf("coin") > -1 || low.indexOf("buy") > -1) { ans = "Buying iCoin is easy. 130 iCoin for 6000 Naira."; fn = "goWallet()"; lbl = "Buy iCoin"; }
+  else if (low.indexOf("sos") > -1) { ans = "Stay calm. Leave now and call 999 / 112."; fn = "sos()"; lbl = "Send SOS"; }
+  else if (low.indexOf("chat") > -1) { ans = "I will open Chat."; fn = "goChat()"; lbl = "Open Chat"; }
+  else if (low.indexOf("office") > -1) { ans = "Your Office has Wallet, Jobs, ID Card."; fn = "goOffice()"; lbl = "My Office"; }
+  window.CHIOMAFN = fn;
+  box.innerHTML += "<div style='margin-top:10px'><div style='background:#fff;padding:12px;border-radius:14px'>" + ans + "<br><button onclick='chiomaGo()' style='margin-top:8px;padding:10px 14px;background:#0A3D2A;color:#fff;border:none;border-radius:10px'>" + lbl + "</button></div></div>";
+  box.scrollTop = box.scrollHeight;
+}
+function chiomaGo() {
+  closeSheet();
+  var f = window.CHIOMAFN || "goHome()";
+  if (f == "goSearch()") goSearch();
+  else if (f == "goJobs()") goJobs();
+  else if (f == "goErrands()") goErrands();
+  else if (f == "goPostVacancy()") goPostVacancy();
+  else if (f == "goBookings()") goBookings();
+  else if (f == "goPost()") goPost();
+  else if (f == "goWallet()") goWallet();
+  else if (f == "sos()") sos();
+  else if (f == "goChat()") goChat();
+  else if (f == "goOffice()") goOffice();
+  else goHome();
+}
+
+if (!USER.name) { showLogin(); } else { goHome(); }  
