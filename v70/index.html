@@ -1,63 +1,127 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZIRO</title>
-<script src="https://checkout.flutterwave.com/v3.js"></script>
-<link rel="stylesheet" href="design.css?v=10">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ZIRO v71 - TEST - Build 1</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#F7F7F5;color:#111;padding-bottom:90px}
+  #app{padding:12px;max-width:520px;margin:0 auto}
+  h2{margin:10px 0}
+  .card{background:#fff;border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+  .btn{display:block;width:100%;padding:13px;border:none;border-radius:12px;font-weight:700;font-size:15px;margin:8px 0;cursor:pointer}
+  .btn-green{background:#0A3D2A;color:#fff}
+  .btn-white{background:#fff;color:#111;border:1px solid #ddd}
+  .pill{padding:8px 12px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;margin:4px 2px}
+  .pill.green{background:#0A3D2A;color:#fff;border-color:#0A3D2A}
+  .pill.gold{background:#FFC007;color:#000;border-color:#FFC007;font-weight:700}
+  .inp{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0;font-size:15px;background:#fff}
+  .badge-green{background:#E8F5E9;color:#0A3D2A;padding:3px 8px;border-radius:20px;font-size:12px}
+  .tile{background:#F7F7F5;border-radius:12px;padding:12px;text-align:center;cursor:pointer}
+  .tile .ico{font-size:26px}
+  .bottom-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px 0;z-index:9990}
+  .bottom-nav button{background:none;border:none;font-size:12px;cursor:pointer}
+  .bottom-nav b{display:block;font-size:18px}
+  #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:#111;color:#fff;padding:10px 16px;border-radius:20px;z-index:10000;display:none;max-width:90%;text-align:center}
+</style>
 </head>
 <body>
-<header>
-  <b>ZIRO</b>
-  <div class="avatar" onclick="goOffice()">A</div>
-</header>
 
-<div id="app">Loading ZIRO...</div>
+<div id="app">
+  <div style="background:#0A3D2A;color:#fff;padding:16px;border-radius:14px">
+    <h2 style="margin:0">ZIRO <span style="background:#FFC007;color:#000;padding:2px 8px;border-radius:20px;font-size:13px">v71 TEST</span></h2>
+    <p style="margin:6px 0 0;color:#B5E8C5">Build 1 - Foundation • Live + Dashboard + ADA + Chat + iCoin Shop</p>
+  </div>
+  <p>Loading ZIRO v71 Test... If this stays, check that <b>build1.js</b> is in same folder.</p>
+  <button class="btn btn-green" onclick="goMyDashboard()">👤 Go To My Personal Dashboard</button>
+  <button class="btn btn-green" onclick="goHome()">🏠 Go To Home Feed</button>
+  <button class="btn btn-white" onclick="goADA()">🔵 Open ADA</button>
+  <button class="btn btn-white" onclick="openFullChat('Ada Okafor','Cleaner, Cook')">💬 Test Fullscreen Chat</button>
+  <button class="btn btn-white" onclick="goGM()">👔 [TEST] GM Dashboard</button>
+  <button class="btn btn-white" onclick="goCEO()">👑 [TEST] CEO Dashboard</button>
+  <h3>🔴 Platform Home Feed - Live</h3>
+  <div id="live-feed"></div>
+</div>
 
-<nav>
-  <button onclick="goHome()">🏠<br>Home</button>
-  <button onclick="goJobs()">💼<br>Work</button>
-  <button class="plus" onclick="goPost()">+</button>
-  <button onclick="goMarket()">🛒<br>Shop</button>
-  <button onclick="goOffice()">👤<br>Me</button>
-</nav>
+<div class="bottom-nav">
+  <button onclick="goHome()"><b>🏠</b>Home</button>
+  <button onclick="goMyDashboard()"><b>👤</b>My Home</button>
+  <button onclick="goADA()"><b>🔵</b>ADA</button>
+  <button onclick="goICoinShop()"><b>🪙</b>iCoin</button>
+  <button onclick="goCEO()"><b>👑</b>CEO</button>
+</div>
 
-<script src="../app.js"></script>
-<script src="../features.js"></script>
-<script src="property.js"></script>
-<script src="rooms.js"></script>
-<script src="market.js"></script>
-<script src="fix.js"></script>
-<script src="folders.js?v=10"></script>
-<script src="separation.js?v=10"></script>
-<script src="folders_admin.js?v=10"></script>
-<script src="folder_trade.js?v=10"></script>
-<script src="fix_all.js?v=10"></script>
-<script src="fix_all2.js?v=10"></script>
+<div id="toast"></div>
+
 <script>
-setTimeout(function(){
-  try{
-    if(typeof CEO!=="undefined"&&CEO.market){
-      CEO.market=CEO.market.filter(function(m){var p=String(m.price||"").replace(/[^0-9]/g,"");return p.length>=3&&p.length<=8});
-      localStorage.setItem("ziro_ceo",JSON.stringify(CEO));
-    }
-  }catch(e){}
-  try{
-    if(typeof CEO!=="undefined"&&!CEO.props){
-      CEO.props=[
-        {title:"3-Bed Flat - Wuse 2",type:"Flat",area:"Wuse 2",price:"2500000",owner:"Ada Okafor",status:"For Sale"},
-        {title:"Plot of Land - Lugbe",type:"Land",area:"Lugbe",price:"1800000",owner:"Musa Bello",status:"For Sale"}
-      ];localStorage.setItem("ziro_ceo",JSON.stringify(CEO));
-    }
-    if(typeof CEO!=="undefined"&&!CEO.rooms){
-      CEO.rooms=[{host:"CHIOMA",title:"How to Get Cleaning Jobs Fast",live:12,st:"Live"},{host:"Ada Okafor",title:"Abuja Workers Meetup",live:8,st:"Live"}];localStorage.setItem("ziro_ceo",JSON.stringify(CEO));
-    }
-    if(typeof CEO!=="undefined"&&!CEO.market){
-      CEO.market=[{title:"iPhone 12 - Neatly Used",cat:"Phone",area:"Wuse 2",price:"180000",owner:"Musa Bello",status:"For Sale"},{title:"Sofa Set - 3 Seater",cat:"Home",area:"Garki",price:"120000",owner:"Ada Okafor",status:"For Sale"}];localStorage.setItem("ziro_ceo",JSON.stringify(CEO));
-    }
-  }catch(e){}
-},500);
+// --- BASE HELPERS - Must exist before build1.js ---
+window.USER = {name:"You", gender:"", age:0};
+try{ var su=JSON.parse(localStorage.getItem("ziro_user")||"{}"); if(su.name) USER=su; }catch(e){}
+window.B = 1419;
+try{ var sb=parseInt(localStorage.getItem("ziro_balance")||"1419"); if(!isNaN(sb)) B=sb; }catch(e){}
+window.CEO = {market:[], rooms:[]};
+try{ var sc=JSON.parse(localStorage.getItem("ziro_ceo")||"{}"); if(sc.market) CEO=sc; }catch(e){}
+window.wipe=function(){ var a=document.getElementById("app"); if(a) a.innerHTML=""; };
+window.toast=function(m){
+  var t=document.getElementById("toast"); if(!t) return;
+  t.textContent=m; t.style.display="block";
+  clearTimeout(window._tt); window._tt=setTimeout(function(){t.style.display="none"},2800);
+};
+// Location helper - State + LGA (used by many forms)
+window.NG_STATES={
+  "Lagos":["Ikeja","Lekki","Surulere","Yaba"],
+  "Abuja FCT":["Wuse 2","Garki","Maitama","Nyanya","Kubwa"],
+  "Kano":["Fagge","Nassarawa","Dala"],
+  "Enugu":["Enugu North","Enugu South"],
+  "Rivers":["Port Harcourt","Obio-Akpor"],
+  "Kaduna":["Kaduna North","Kaduna South"]
+};
+window.loc3=function(prefix){
+  var states=Object.keys(NG_STATES).map(function(s){return "<option>"+s+"</option>"}).join("");
+  return "<select class='inp' id='"+prefix+"-state' onchange='updateLGA(\""+prefix+"\")'><option value=''>Select State...</option>"+states+"</select><select class='inp' id='"+prefix+"-area'><option value=''>Select LGA...</option></select>";
+};
+window.updateLGA=function(prefix){
+  var st=document.getElementById(prefix+"-state").value;
+  var el=document.getElementById(prefix+"-area"); if(!el) return;
+  var list=NG_STATES[st]||[];
+  el.innerHTML="<option value=''>Select LGA...</option>"+list.map(function(l){return "<option>"+l+"</option>"}).join("");
+};
+// Default Home - Shows Live Feed + Dashboard entry
+window.goHome=function(){
+  wipe();
+  var bal=(typeof B!=="undefined"?B:1419);
+  document.getElementById("app").innerHTML=
+  "<h2>🏠 ZIRO Home - Live Feed</h2><p>Balance: <b>"+bal+" iCoin</b> • 1 iCoin = ₦100 • Every new Job / Errand / Room appears here instantly.</p>"+
+  "<button class='btn btn-green' onclick='goMyDashboard()'>👤 My Personal Dashboard - Post Job / Errand / iCoin Shop</button>"+
+  "<button class='btn btn-green' onclick='openFullChat(\"Ada Okafor\",\"Cleaner\")'>💬 Test Fullscreen Chat - Ada Okafor</button>"+
+  "<h3>🔴 Platform Home Feed - Live</h3><div id='live-feed'></div>"+
+  "<h3>🔔 My Personal Notifications (Available users only)</h3><div id='personal-notif'></div>";
+  if(typeof renderLiveFeed=="function") renderLiveFeed();
+  if(typeof renderPersonalNotif=="function") renderPersonalNotif();
+};
+window.goOffice=function(){ goMyDashboard(); };
+// Fallbacks if build1.js not loaded yet
+window.goMyDashboard=window.goMyDashboard||function(){toast("build1.js not loaded - check v71/build1.js exists");};
+window.goGM=window.goGM||function(){toast("build1.js not loaded");};
+window.goCEO=window.goCEO||function(){toast("build1.js not loaded");};
+window.goADA=window.goADA||function(){toast("build1.js not loaded");};
+window.goICoinShop=window.goICoinShop||function(){toast("build1.js not loaded");};
+window.openFullChat=window.openFullChat||function(){toast("build1.js not loaded");};
 </script>
+
+<!-- BUILD 1 - LAST, WINS -->
+<script src="build1.js?v=1"></script>
+
+<script>
+// Auto-start: Show Home Feed on load
+window.addEventListener("load", function(){
+  setTimeout(function(){
+    if(typeof renderLiveFeed=="function") renderLiveFeed();
+    if(typeof renderPersonalNotif=="function") renderPersonalNotif();
+  },500);
+});
+</script>
+
 </body>
 </html>
