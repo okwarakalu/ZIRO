@@ -117,4 +117,11 @@ goCEO = function() {
     extra += "<div class='card'><b>MARKET:</b> " + m.title + " - " + m.price + " Naira <button class='pill gold' onclick='editPrice(\"market\"," + i + ")'>Edit Price</button></div>";
   });
   app.innerHTML += extra;
+};// FIX MARKET PRICE - NEVER ALLOW PHONE AS PRICE
+var _oldPostMarket = postMarket;
+postMarket = function() {
+  var pr = document.getElementById("mp").value.replace(/[^0-9]/g, "");
+  if (pr.length > 8) { toast("Price too long - Enter real price e.g. 150000"); return; }
+  if (pr.length < 3) { toast("Enter real price e.g. 150000"); return; }
+  _oldPostMarket();
 };
