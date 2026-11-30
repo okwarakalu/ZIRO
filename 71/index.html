@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ZIRO v71 - TEST - Build 1 + 2 + 3</title>
+<title>ZIRO v71 - TEST - Build 1+2+3+4 FORCED</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#F7F7F5;color:#111;padding-bottom:100px}
@@ -24,6 +24,7 @@
   .bottom-nav button{background:none;border:none;font-size:12px;cursor:pointer}
   .bottom-nav b{display:block;font-size:18px}
   #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:#111;color:#fff;padding:10px 16px;border-radius:20px;z-index:10000;display:none;max-width:90%;text-align:center}
+  .sec{font-size:13px;font-weight:800;color:#0A3D2A;margin:16px 0 4px;letter-spacing:.5px}
 </style>
 </head>
 <body>
@@ -31,32 +32,45 @@
 <div id="app">
   <div style="background:#0A3D2A;color:#fff;padding:16px;border-radius:14px">
     <h2 style="margin:0">ZIRO <span style="background:#FFC007;color:#000;padding:2px 8px;border-radius:20px;font-size:13px">v71 TEST</span></h2>
-    <p style="margin:6px 0 0;color:#B5E8C5">Build 1 + 2 + 3 • Live + Dashboard + ADA + Chat + iCoin + Work + Shop + Rooms + Followers + Boost</p>
+    <p style="margin:6px 0 0;color:#B5E8C5">Build 1+2+3+4 FORCED • All Features In One Place</p>
+    <p style="margin:6px 0 0;font-size:13px">Balance: <b id="top-bal">1419 iCoin</b> • 1 iCoin = ₦100</p>
   </div>
-  <p>Loading ZIRO v71 Test... If this stays, check that <b>build1.js, build2.js, build3.js</b> are in same v71 folder.</p>
-  <!-- BUILD 1 - KEPT AS BEFORE -->
+
+  <p style="font-size:13px">If a button says “not loaded”, that build file is missing in v71/. Check: build1.js, build2.js, build3.js, build4.js must all exist.</p>
+
+  <div class="sec">— SIGN UP / PROFILE —</div>
+  <button class="btn btn-green" onclick="goSignupFix()">📝 Sign Up - Gender + DOB (Permanent, Age Auto)</button>
   <button class="btn btn-green" onclick="goMyDashboard()">👤 My Personal Dashboard</button>
+
+  <div class="sec">— HOME / LIVE —</div>
   <button class="btn btn-green" onclick="goHome()">🏠 Home Feed - Live</button>
-  <button class="btn btn-white" onclick="goADA()">🔵 Open ADA</button>
-  <button class="btn btn-white" onclick="openFullChat('Ada Okafor','Cleaner, Cook')">💬 Test Fullscreen Chat</button>
+  <button class="btn btn-white" onclick="goADA()">🔵 Open ADA - Ask by Voice + Text</button>
+  <button class="btn btn-white" onclick="openFullChat('Ada Okafor','Cleaner, Cook')">💬 Test Fullscreen Chat - 🎤 Voice Note Beside Type Box</button>
+
+  <div class="sec">— BUILD 1: DASHBOARD / iCOIN —</div>
   <button class="btn btn-white" onclick="goICoinShop()">🪙 iCoin Shop</button>
-  <!-- BUILD 2 - KEPT AS BEFORE -->
-  <button class="btn btn-green" onclick="goJobs()">💼 Find Work - Chat Only</button>
-  <button class="btn btn-green" onclick="goMarket()">🛒 Marketplace / Shop</button>
-  <button class="btn btn-green" onclick="goRooms()">💬 Rooms - Live</button>
-  <!-- BUILD 3 - NEW BUTTONS ONLY - NOTHING DELETED -->
-  <button class="btn btn-green" onclick="goFollowers()">👥 Followers Hub</button>
-  <button class="btn btn-green" onclick="goChallenge()">🏆 Challenge</button>
-  <button class="btn btn-green" onclick="goGift()">🎁 Gift iCoin</button>
-  <button class="btn btn-green" onclick="goInterview()">🎥 Interview Room</button>
-  <button class="btn btn-green" onclick="goHorsemen()">🐎 Horsemen</button>
-  <button class="btn btn-green" onclick="goBoost()">🚀 Boost Post / Skill</button>
-  <button class="btn btn-white" onclick="goSkillBoost()">⚡ Boost My Skill Only</button>
-  <!-- ADMIN - KEPT AS BEFORE -->
   <button class="btn btn-white" onclick="goGM()">👔 [TEST] GM Dashboard</button>
   <button class="btn btn-white" onclick="goCEO()">👑 [TEST] CEO Dashboard</button>
+
+  <div class="sec">— BUILD 2: WORK / SHOP / ROOMS / PROPERTY —</div>
+  <button class="btn btn-green" onclick="goJobs()">💼 Find Work - Chat Only, No Book</button>
+  <button class="btn btn-green" onclick="goMarket()">🛒 Marketplace / Shop</button>
+  <button class="btn btn-green" onclick="goSellItem()">🏪 Post Shop / Sell Item - 2 iCoin</button>
+  <button class="btn btn-green" onclick="goPostProperty()">🏠 Post Property - For Sale / Rent</button>
+  <button class="btn btn-green" onclick="goMyListings()">📋 My Listings - Shop + Property</button>
+  <button class="btn btn-green" onclick="goRooms()">💬 Rooms - Live (Uses Sign Up Gender)</button>
+
+  <div class="sec">— BUILD 3: FOLLOWERS / CHALLENGE / GIFT / INTERVIEW / HORSEMEN / BOOST —</div>
+  <button class="btn btn-green" onclick="goFollowers()">👥 Followers Hub - Buy / Earn 5</button>
+  <button class="btn btn-green" onclick="goChallenge()">🏆 Challenge - 20 Friends / 100 Viral</button>
+  <button class="btn btn-green" onclick="goGift()">🎁 Gift iCoin - Wallet ID Shows Full Name</button>
+  <button class="btn btn-green" onclick="goInterview()">🎥 Interview Room - 20 iCoin / 10 Mins</button>
+  <button class="btn btn-green" onclick="goHorsemen()">🐎 Horsemen - Hire 10 / Become 5 Daily</button>
+  <button class="btn btn-green" onclick="goBoost()">🚀 Boost Post - You Pick Days</button>
+  <button class="btn btn-white" onclick="goSkillBoost()">⚡ Boost My Skill Only</button>
+
   <h3>🔴 Platform Home Feed - Live</h3>
-  <div id="live-feed"></div>
+  <div id="live-feed"><div class="card">No live updates yet. Post a Job / Errand / Property / Boost and it will show here.</div></div>
 </div>
 
 <div class="bottom-nav">
@@ -71,7 +85,7 @@
 <div id="toast"></div>
 
 <script>
-// --- BASE HELPERS - KEPT AS BEFORE, NOT CHANGED ---
+// --- BASE HELPERS - KEPT, NOT CHANGED ---
 window.USER = {name:"You", gender:"", age:0};
 try{ var su=JSON.parse(localStorage.getItem("ziro_user")||"{}"); if(su.name) USER=su; }catch(e){}
 window.B = 1419;
@@ -102,16 +116,43 @@ window.updateLGA=function(prefix){
   var list=NG_STATES[st]||[];
   el.innerHTML="<option value=''>Select LGA...</option>"+list.map(function(l){return "<option>"+l+"</option>"}).join("");
 };
+// --- PROPERTY - NEW BUTTON, USES SAME MARKET LIST, NOT A NEW PLATFORM ---
+window.goPostProperty=function(){
+  wipe();
+  document.getElementById("app").innerHTML=
+  "<button class='pill white' onclick='goMarket()'>← Back to Shop</button><h2>🏠 Post Property</h2><p>For Sale or Rent. Shows in Marketplace + Home Feed Live.</p>"+
+  "<select class='inp' id='pp-type'><option>For Sale</option><option>For Rent</option><option>Shop for Sale</option><option>Shop for Rent</option></select>"+
+  "<input class='inp' id='pp-title' placeholder='e.g. 3 Bedroom Flat in Wuse 2'>"+
+  "<select class='inp' id='pp-cat'><option>Property</option><option>Shop</option></select>"+
+  "<input class='inp' id='pp-price' placeholder='Price in Naira'>"+
+  loc3("pp")+
+  "<textarea class='inp' id='pp-desc' rows='2' placeholder='Bedrooms, toilets, parking, water...'></textarea>"+
+  "<button class='btn btn-green' onclick='doPostProperty()'>Post Property - 2 iCoin</button>";
+};
+window.doPostProperty=function(){
+  var t=document.getElementById("pp-title").value.trim(); var p=document.getElementById("pp-price").value.trim();
+  if(!t||!p){toast("Enter Title + Price");return}
+  if(!CEO.market) CEO.market=[];
+  CEO.market.push({title:t,cat:document.getElementById("pp-cat").value,area:document.getElementById("pp-area")?document.getElementById("pp-area").value:"Nigeria",price:p,owner:USER.name||"You",ptype:document.getElementById("pp-type").value,desc:document.getElementById("pp-desc").value});
+  try{localStorage.setItem("ziro_ceo",JSON.stringify(CEO))}catch(e){}
+  if(typeof pushLive=="function") pushLive("PROPERTY 🏠",t+" - "+document.getElementById("pp-type").value,USER.name||"You");
+  toast("Property Posted!"); goMarket();
+};
+// --- HOME - FORCED, SHOWS ALL SECTIONS ---
 window.goHome=function(){
   wipe();
   var bal=(typeof B!=="undefined"?B:1419);
   document.getElementById("app").innerHTML=
-  "<h2>🏠 ZIRO Home - Live Feed</h2><p>Balance: <b>"+bal+" iCoin</b> • 1 iCoin = ₦100 • Every new Job / Errand / Room appears here instantly.</p>"+
+  "<h2>🏠 ZIRO Home - Live Feed</h2><p>Balance: <b>"+bal+" iCoin</b> • 1 iCoin = ₦100 • Every new Job / Errand / Room / Property appears here instantly.</p>"+
+  "<button class='btn btn-green' onclick='goSignupFix()'>📝 Sign Up - Gender + DOB (Permanent)</button>"+
   "<button class='btn btn-green' onclick='goMyDashboard()'>👤 My Personal Dashboard - Post Job / Errand / iCoin Shop</button>"+
   "<button class='btn btn-green' onclick='goJobs()'>💼 Find Work - Chat Only</button>"+
   "<button class='btn btn-green' onclick='goMarket()'>🛒 Marketplace</button>"+
+  "<button class='btn btn-green' onclick='goPostProperty()'>🏠 Post Property - Sale / Rent</button>"+
   "<button class='btn btn-green' onclick='goRooms()'>💬 Rooms - Live</button>"+
   "<button class='btn btn-green' onclick='goFollowers()'>👥 Followers Hub</button>"+
+  "<button class='btn btn-green' onclick='goGift()'>🎁 Gift iCoin</button>"+
+  "<button class='btn btn-green' onclick='goHorsemen()'>🐎 Horsemen</button>"+
   "<button class='btn btn-green' onclick='goBoost()'>🚀 Boost Post</button>"+
   "<button class='btn btn-green' onclick='openFullChat(\"Ada Okafor\",\"Cleaner\")'>💬 Test Fullscreen Chat - Ada Okafor</button>"+
   "<h3>🔴 Platform Home Feed - Live</h3><div id='live-feed'></div>"+
@@ -120,33 +161,38 @@ window.goHome=function(){
   if(typeof renderPersonalNotif=="function") renderPersonalNotif();
 };
 window.goOffice=function(){ goMyDashboard(); };
-// Fallbacks - KEPT
-window.goMyDashboard=window.goMyDashboard||function(){toast("build1.js not loaded - check v71/build1.js exists");};
+// Fallbacks - so you see which file is missing
+window.goMyDashboard=window.goMyDashboard||function(){toast("build1.js not loaded - check v71/build1.js");};
 window.goGM=window.goGM||function(){toast("build1.js not loaded");};
 window.goCEO=window.goCEO||function(){toast("build1.js not loaded");};
-window.goADA=window.goADA||function(){toast("build1.js not loaded");};
+window.goADA=window.goADA||function(){toast("build4.js not loaded - check v71/build4.js");};
 window.goICoinShop=window.goICoinShop||function(){toast("build1.js not loaded");};
-window.openFullChat=window.openFullChat||function(){toast("build1.js not loaded");};
-window.goJobs=window.goJobs||function(){toast("build2.js not loaded - check v71/build2.js exists");};
+window.openFullChat=window.openFullChat||function(){toast("build4.js not loaded");};
+window.goJobs=window.goJobs||function(){toast("build2.js not loaded - check v71/build2.js");};
 window.goMarket=window.goMarket||function(){toast("build2.js not loaded");};
-window.goRooms=window.goRooms||function(){toast("build2.js not loaded");};
-window.goFollowers=window.goFollowers||function(){toast("build3.js not loaded - check v71/build3.js exists");};
+window.goRooms=window.goRooms||function(){toast("build4.js not loaded - Rooms uses Sign Up");};
+window.goSellItem=window.goSellItem||function(){toast("build2.js not loaded");};
+window.goMyListings=window.goMyListings||function(){toast("build2.js not loaded");};
+window.goFollowers=window.goFollowers||function(){toast("build3.js not loaded - check v71/build3.js");};
 window.goChallenge=window.goChallenge||function(){toast("build3.js not loaded");};
 window.goGift=window.goGift||function(){toast("build3.js not loaded");};
 window.goInterview=window.goInterview||function(){toast("build3.js not loaded");};
 window.goHorsemen=window.goHorsemen||function(){toast("build3.js not loaded");};
 window.goBoost=window.goBoost||function(){toast("build3.js not loaded");};
 window.goSkillBoost=window.goSkillBoost||function(){toast("build3.js not loaded");};
+window.goSignupFix=window.goSignupFix||function(){toast("build4.js not loaded - check v71/build4.js");};
 </script>
 
-<!-- BUILDS - ONLY ADDED build3.js, NOTHING REMOVED -->
+<!-- ALL BUILDS - FORCED ORDER -->
 <script src="build1.js?v=2"></script>
 <script src="build2.js?v=2"></script>
 <script src="build3.js?v=1"></script>
+<script src="build4.js?v=1"></script>
 
 <script>
 window.addEventListener("load", function(){
   setTimeout(function(){
+    var tb=document.getElementById("top-bal"); if(tb && typeof B!=="undefined") tb.textContent=B+" iCoin";
     if(typeof renderLiveFeed=="function") renderLiveFeed();
     if(typeof renderPersonalNotif=="function") renderPersonalNotif();
   },500);
