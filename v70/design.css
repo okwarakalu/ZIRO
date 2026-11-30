@@ -1,0 +1,35 @@
+/* ZIRO V7.0 - PROFESSIONAL DESIGN */
+:root{--green:#0A3D2A;--gold:#C9A86A;--dark:#071F15;--light:#F6F1E7;--white:#fff}
+body{background:linear-gradient(180deg,#071F15 0%,#0A3D2A 45%,#F6F1E7 45%,#F6F1E7 100%);font-family:system-ui,-apple-system,sans-serif;margin:0;padding-bottom:90px}
+header{background:var(--green);color:#fff;padding:14px 12px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:10}
+header b{font-size:18px;letter-spacing:1px}
+header b span{color:var(--gold)}
+.bal{background:var(--gold);color:#071F15;padding:6px 10px;border-radius:20px;font-weight:700;font-size:13px;margin-left:auto}
+.sos-btn{background:#E53935;color:#fff;border:0;padding:7px 12px;border-radius:20px;font-weight:700}
+.avatar{background:var(--gold);color:#071F15;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+#app{max-width:520px;margin:12px auto;padding:0 12px}
+.card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 4px 14px rgba(0,0,0,.08);border-left:4px solid var(--gold)}
+h2{color:var(--green);margin:10px 0 4px}
+h3{color:var(--green);margin:18px 0 6px;border-bottom:2px solid var(--gold);padding-bottom:4px}
+.folder{background:#fff;border-radius:16px;padding:12px;margin:12px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.folder-title{font-weight:800;color:var(--green);font-size:15px;margin-bottom:10px;display:flex;justify-content:space-between}
+.folder-title span{color:var(--gold);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--light);border:1px solid #E8DDC8;border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer}
+.tile b{display:block;color:var(--green);font-size:14px;margin-top:4px}
+.tile small{color:#777;font-size:11px}
+.tile .ico{font-size:26px}
+.btn,.pill{border:0;border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer}
+.btn{width:100%;margin:8px 0}
+.pill{background:var(--green);color:#fff;padding:8px 12px;margin:4px 2px}
+.pill.gold{background:var(--gold);color:#071F15}
+.pill.dark{background:#071F15;color:#fff}
+.pill.red{background:#E53935;color:#fff}
+.inp{width:100%;padding:13px;border:1px solid #DDD;border-radius:12px;margin:7px 0;box-sizing:border-box;font-size:15px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 4px;border-top:1px solid #EEE;z-index:20}
+nav button{background:none;border:0;font-size:11px;color:var(--green);padding:6px}
+nav button.plus{background:var(--green);color:#fff;width:48px;height:48px;border-radius:50%;margin-top:-22px;font-size:24px}
+.fab{position:fixed;right:14px;bottom:78px;background:var(--gold);color:#071F15;width:52px;height:52px;border-radius:50%;border:0;font-weight:900;font-size:20px;z-index:20}
+.auth-box{background:#fff;border-radius:18px;padding:18px;margin:16px 0;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.auth-box h1{color:var(--green);margin:4px 0}
+.auth-box p{color:#666;font-size:13px}
