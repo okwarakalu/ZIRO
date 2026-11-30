@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ZIRO v71 - TEST - Combined Build 1+2+3+4+5</title>
+<title>ZIRO v71 - TEST - Combined Build 1+2+5+34</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#F7F7F5;color:#111;padding-bottom:100px}
@@ -18,8 +18,6 @@
   .pill.gold{background:#FFC007;color:#000;border-color:#FFC007;font-weight:700}
   .inp{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0;font-size:15px;background:#fff}
   .badge-green{background:#E8F5E9;color:#0A3D2A;padding:3px 8px;border-radius:20px;font-size:12px}
-  .tile{background:#F7F7F5;border-radius:12px;padding:12px;text-align:center;cursor:pointer}
-  .tile .ico{font-size:26px}
   .bottom-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px 0;z-index:9990}
   .bottom-nav button{background:none;border:none;font-size:12px;cursor:pointer}
   .bottom-nav b{display:block;font-size:18px}
@@ -36,11 +34,11 @@
 </head>
 <body>
 
-<!-- FIRST SCREEN - CLEAN - LIKE FACEBOOK - ONLY 3 BUTTONS -->
+<!-- FIRST SCREEN - CLEAN - LIKE FACEBOOK -->
 <div id="app">
   <div style="background:#0A3D2A;color:#fff;padding:16px;border-radius:14px">
     <h2 style="margin:0">ZIRO <span style="background:#FFC007;color:#000;padding:2px 8px;border-radius:20px;font-size:13px">v71 TEST</span></h2>
-    <p style="margin:6px 0 0;color:#B5E8C5">My Home = Personal • Platform Home = All Users • Build 1+2+3+4+5 Combined</p>
+    <p style="margin:6px 0 0;color:#B5E8C5">My Home = Personal • Platform Home = All Users • Build 1+2+5+34 Combined</p>
     <p style="margin:6px 0 0;font-size:13px">Balance: <b id="top-bal">1419 iCoin</b> • 1 iCoin = ₦100</p>
   </div>
   <button class="btn btn-green" onclick="goMyDashboard()">👤 My Home - Personal</button>
@@ -51,7 +49,7 @@
   <div id="live-feed"><div class="card">No live updates yet. Post a Job / Errand / Property / Shop and it will show here.</div></div>
 </div>
 
-<!-- BOTTOM NAV - FACEBOOK STYLE - STAYS SAME ON ALL SCREENS -->
+<!-- BOTTOM NAV - FACEBOOK STYLE -->
 <div class="bottom-nav">
   <button onclick="goHome()"><b>🏠</b>Home</button>
   <button onclick="goJobs()"><b>💼</b>Work</button>
@@ -66,7 +64,7 @@
 <div id="toast"></div>
 
 <script>
-// --- BASE HELPERS - KEPT ---
+// --- BASE HELPERS ---
 window.USER = {name:"You", gender:"", age:0};
 try{ var su=JSON.parse(localStorage.getItem("ziro_user")||"{}"); if(su.name) USER=su; }catch(e){}
 window.B = 1419;
@@ -98,7 +96,7 @@ window.updateLGA=function(prefix){
   el.innerHTML="<option value=''>Select LGA...</option>"+list.map(function(l){return "<option>"+l+"</option>"}).join("");
 };
 window.goOffice=function(){ goMyDashboard(); };
-// Fallbacks - tells you which build file is missing
+// Fallbacks - tells you which file is missing
 window.goMyDashboard=window.goMyDashboard||function(){toast("build5.js not loaded - check v71/build5.js");};
 window.goHome=window.goHome||function(){toast("build5.js not loaded");};
 window.goADA=window.goADA||function(){toast("build5.js not loaded");};
@@ -112,22 +110,21 @@ window.goRooms=window.goRooms||function(){toast("build5.js not loaded");};
 window.goSellItem=window.goSellItem||function(){toast("build5.js not loaded");};
 window.goMyListings=window.goMyListings||function(){toast("build2.js not loaded");};
 window.goPostProperty=window.goPostProperty||function(){toast("build5.js not loaded");};
-window.goFollowers=window.goFollowers||function(){toast("build3.js not loaded");};
-window.goChallenge=window.goChallenge||function(){toast("build3.js not loaded");};
-window.goGift=window.goGift||function(){toast("build3.js not loaded");};
-window.goInterview=window.goInterview||function(){toast("build3.js not loaded");};
-window.goHorsemen=window.goHorsemen||function(){toast("build3.js not loaded");};
-window.goBoost=window.goBoost||function(){toast("build3.js not loaded");};
-window.goSkillBoost=window.goSkillBoost||function(){toast("build3.js not loaded");};
-window.goSignupFix=window.goSignupFix||function(){toast("build4.js not loaded");};
+window.goFollowers=window.goFollowers||function(){toast("build34.js not loaded - check v71/build34.js");};
+window.goChallenge=window.goChallenge||function(){toast("build34.js not loaded");};
+window.goGift=window.goGift||function(){toast("build34.js not loaded");};
+window.goInterview=window.goInterview||function(){toast("build34.js not loaded");};
+window.goHorsemen=window.goHorsemen||function(){toast("build34.js not loaded");};
+window.goBoost=window.goBoost||function(){toast("build34.js not loaded");};
+window.goSkillBoost=window.goSkillBoost||function(){toast("build34.js not loaded");};
+window.goSignupFix=window.goSignupFix||function(){toast("build34.js not loaded");};
 </script>
 
-<!-- ALL BUILDS - COMBINED - ORDER MATTERS - BUILD 5 LAST, WINS LAYOUT -->
+<!-- ALL BUILDS - ORDER MATTERS - BUILD 34 LAST, SO SIGNUP / GIFT / BOOST WIN -->
 <script src="build1.js?v=2"></script>
 <script src="build2.js?v=2"></script>
-<script src="build3.js?v=1"></script>
-<script src="build4.js?v=1"></script>
 <script src="build5.js?v=1"></script>
+<script src="build34.js?v=1"></script>
 
 <script>
 window.addEventListener("load", function(){
