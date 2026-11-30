@@ -78,4 +78,43 @@ function postErrand() {
   bal();
   toast("Errand Posted! -5 iCoin");
   goErrands();
-                    }
+                    }// CEO + GM CAN UPDATE PRICE - ALL SECTIONS
+function editPrice(type, i) {
+  var item = null;
+  if (type == "job") item = CEO.jobs[i];
+  if (type == "errand") item = CEO.errands[i];
+  if (type == "prop") item = CEO.props[i];
+  if (type == "market") item = CEO.market[i];
+  if (!item) return;
+  var oldP = item.price || item.salary || "";
+  openModal("Update Price - Old: " + oldP, "New price numbers only", function(v) {
+    var nv = v.replace(/[^0-9]/g, "");
+    if (!nv || nv == "0") { toast("Enter price numbers only"); return; }
+    if (type == "job") item.salary = nv;
+    else item.price = nv;
+    saveCEO();
+    toast("Price Updated to " + nv + " Naira");
+    goCEO();
+  });
+}
+
+// Add Edit Price buttons inside CEO Dashboard
+var _oldCEO_FIX = goCEO;
+goCEO = function() {
+  _oldCEO_FIX();
+  var app = document.getElementById("app");
+  var extra = "<h3>CEO Price Control - Tap to Update Price</h3>";
+  if (CEO.jobs) CEO.jobs.forEach(function(j, i) {
+    extra += "<div class='card'><b>JOB:</b> " + j.title + " - " + j.salary + " Naira <button class='pill gold' onclick='editPrice(\"job\"," + i + ")'>Edit Price</button></div>";
+  });
+  if (CEO.errands) CEO.errands.forEach(function(e, i) {
+    extra += "<div class='card'><b>ERRAND:</b> " + e.title + " - " + e.price + " Naira <button class='pill gold' onclick='editPrice(\"errand\"," + i + ")'>Edit Price</button></div>";
+  });
+  if (CEO.props) CEO.props.forEach(function(p, i) {
+    extra += "<div class='card'><b>PROPERTY:</b> " + p.title + " - " + p.price + " Naira <button class='pill gold' onclick='editPrice(\"prop\"," + i + ")'>Edit Price</button></div>";
+  });
+  if (CEO.market) CEO.market.forEach(function(m, i) {
+    extra += "<div class='card'><b>MARKET:</b> " + m.title + " - " + m.price + " Naira <button class='pill gold' onclick='editPrice(\"market\"," + i + ")'>Edit Price</button></div>";
+  });
+  app.innerHTML += extra;
+};
