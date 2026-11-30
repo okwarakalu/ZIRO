@@ -393,4 +393,4 @@ function ceoOverride(i) {
   goCEO();
 }
 function approvePay(i) {
-  var txt = CEO.pend[i];
+  
