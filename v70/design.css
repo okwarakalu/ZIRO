@@ -62,4 +62,9 @@ nav button.plus{background:#0A3D2A;color:#fff;width:48px;height:48px;border-radi
   .admin-sidebar button.active{background:#0A3D2A;color:#fff}
   .admin-main{flex:1}
   .stat-grid{grid-template-columns:1fr 1fr 1fr 1fr}
-    }
+    }/* FIX - NO FLOATING BUTTONS - FOLDERS GRID */
+.fab-chioma,.fab-sos,.fab{display:none!important}
+body{background:#F7F7F5!important}
+#app{background:#F7F7F5}
+.folder-title{cursor:pointer}
+.grid2 .tile{min-height:86px}
