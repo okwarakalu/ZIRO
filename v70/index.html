@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZIRO V8 - FOLDERS</title>
+<title>ZIRO V8 - FOLDERS + SEPARATION</title>
 <script src="https://checkout.flutterwave.com/v3.js"></script>
 <link rel="stylesheet" href="design.css">
 </head>
@@ -14,7 +14,9 @@
   <button class="sos-btn" onclick="sos()">SOS !</button>
   <div class="avatar" onclick="goOffice()">A</div>
 </header>
-<div id="app">Loading ZIRO V8 Folders...</div>
+
+<div id="app">Loading ZIRO V8 - Folders + Separation...</div>
+
 <nav>
   <button onclick="goHome()">🏠<br>Home</button>
   <button onclick="goJobs()">💼<br>Work</button>
@@ -22,6 +24,7 @@
   <button onclick="goMarket()">🛒<br>Shop</button>
   <button onclick="goOffice()">👤<br>Me</button>
 </nav>
+
 <script src="../app.js"></script>
 <script src="../features.js"></script>
 <script src="property.js"></script>
@@ -29,13 +32,29 @@
 <script src="market.js"></script>
 <script src="fix.js"></script>
 <script src="folders.js"></script>
+<script src="separation.js"></script>
 <script>
+// CLEAN BAD MARKET DATA - phone as price
 setTimeout(function(){
-  // CLEAN BAD MARKET DATA - phone number as price
   try{
     if(typeof CEO!=="undefined"&&CEO.market){
       CEO.market=CEO.market.filter(function(m){var p=String(m.price||"").replace(/[^0-9]/g,"");return p.length>=3&&p.length<=8});
       localStorage.setItem("ziro_ceo",JSON.stringify(CEO));
+    }
+  }catch(e){}
+  // CLEAN BAD PROPS / ROOMS SEED
+  try{
+    if(typeof CEO!=="undefined"&&!CEO.props){
+      CEO.props=[
+        {title:"3-Bed Flat - Wuse 2",type:"Flat",area:"Wuse 2",price:"2500000",owner:"Ada Okafor",status:"For Sale"},
+        {title:"Plot of Land - Lugbe",type:"Land",area:"Lugbe",price:"1800000",owner:"Musa Bello",status:"For Sale"}
+      ];localStorage.setItem("ziro_ceo",JSON.stringify(CEO));
+    }
+    if(typeof CEO!=="undefined"&&!CEO.rooms){
+      CEO.rooms=[{host:"CHIOMA",title:"How to Get Cleaning Jobs Fast",live:12,st:"Live"},{host:"Ada Okafor",title:"Abuja Workers Meetup",live:8,st:"Live"}];localStorage.setItem("ziro_ceo",JSON.stringify(CEO));
+    }
+    if(typeof CEO!=="undefined"&&!CEO.market){
+      CEO.market=[{title:"iPhone 12 - Neatly Used",cat:"Phone",area:"Wuse 2",price:"180000",owner:"Musa Bello",status:"For Sale"},{title:"Sofa Set - 3 Seater",cat:"Home",area:"Garki",price:"120000",owner:"Ada Okafor",status:"For Sale"}];localStorage.setItem("ziro_ceo",JSON.stringify(CEO));
     }
   }catch(e){}
 },500);
