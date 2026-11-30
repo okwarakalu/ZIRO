@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ZIRO v71 - TEST - Build 1 + 2</title>
+<title>ZIRO v71 - TEST - Combined Build 1+2+3+4+5</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#F7F7F5;color:#111;padding-bottom:100px}
@@ -24,30 +24,34 @@
   .bottom-nav button{background:none;border:none;font-size:12px;cursor:pointer}
   .bottom-nav b{display:block;font-size:18px}
   #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:#111;color:#fff;padding:10px 16px;border-radius:20px;z-index:10000;display:none;max-width:90%;text-align:center}
+  #ada-float{position:fixed;right:12px;bottom:82px;width:58px;height:58px;border-radius:50%;background:#0A3D2A;color:#fff;border:2px solid #FFC007;font-weight:800;z-index:9000;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 140px)}
+  .chat-head{position:sticky;top:0;background:#0A3D2A;color:#fff;padding:10px;border-radius:12px;display:flex;align-items:center;gap:10px;z-index:10}
+  .chat-msgs{flex:1;overflow:auto;padding:10px;background:#F7F7F5;border-radius:12px;margin:10px 0}
+  .chat-input-row{position:sticky;bottom:0;background:#fff;padding:8px;border-top:1px solid #eee;display:flex;gap:8px;align-items:center;z-index:10}
+  .chat-input-row input{flex:1;padding:12px;border:1px solid #ddd;border-radius:20px}
+  .chat-mic{width:44px;height:44px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:20px;cursor:pointer;flex-shrink:0}
+  .chat-send{background:#0A3D2A;color:#fff;border:none;padding:12px 16px;border-radius:20px;font-weight:700;cursor:pointer;flex-shrink:0}
 </style>
 </head>
 <body>
 
+<!-- FIRST SCREEN - CLEAN - LIKE FACEBOOK - ONLY 3 BUTTONS -->
 <div id="app">
   <div style="background:#0A3D2A;color:#fff;padding:16px;border-radius:14px">
     <h2 style="margin:0">ZIRO <span style="background:#FFC007;color:#000;padding:2px 8px;border-radius:20px;font-size:13px">v71 TEST</span></h2>
-    <p style="margin:6px 0 0;color:#B5E8C5">Build 1 + 2 • Live + Dashboard + ADA + Chat + iCoin + Find Work + Shop + Rooms</p>
+    <p style="margin:6px 0 0;color:#B5E8C5">My Home = Personal • Platform Home = All Users • Build 1+2+3+4+5 Combined</p>
+    <p style="margin:6px 0 0;font-size:13px">Balance: <b id="top-bal">1419 iCoin</b> • 1 iCoin = ₦100</p>
   </div>
-  <p>Loading ZIRO v71 Test... If this stays, check that <b>build1.js</b> and <b>build2.js</b> are in same v71 folder.</p>
-  <button class="btn btn-green" onclick="goMyDashboard()">👤 My Personal Dashboard</button>
-  <button class="btn btn-green" onclick="goHome()">🏠 Home Feed - Live</button>
-  <button class="btn btn-green" onclick="goJobs()">💼 Find Work - Chat Only</button>
-  <button class="btn btn-green" onclick="goMarket()">🛒 Marketplace / Shop</button>
-  <button class="btn btn-green" onclick="goRooms()">💬 Rooms - Live</button>
-  <button class="btn btn-white" onclick="goADA()">🔵 Open ADA</button>
-  <button class="btn btn-white" onclick="openFullChat('Ada Okafor','Cleaner, Cook')">💬 Test Fullscreen Chat</button>
-  <button class="btn btn-white" onclick="goICoinShop()">🪙 iCoin Shop</button>
-  <button class="btn btn-white" onclick="goGM()">👔 [TEST] GM Dashboard</button>
-  <button class="btn btn-white" onclick="goCEO()">👑 [TEST] CEO Dashboard</button>
-  <h3>🔴 Platform Home Feed - Live</h3>
-  <div id="live-feed"></div>
+  <button class="btn btn-green" onclick="goMyDashboard()">👤 My Home - Personal</button>
+  <button class="btn btn-green" onclick="goHome()">🏠 Platform Home - Live Feed</button>
+  <button class="btn btn-white" onclick="goSignupFix()">📝 Sign Up - Gender + DOB (Permanent, Age Auto)</button>
+  <p style="font-size:13px;color:#666">Use bottom nav to move: Home = Platform Feed, Work = Workers, Shop = Sell, Rooms = Rooms, My Home = Your Personal Page, ADA = Assistant.<br>Each screen shows ONLY its own content.</p>
+  <h3>🔴 Platform Feed Preview</h3>
+  <div id="live-feed"><div class="card">No live updates yet. Post a Job / Errand / Property / Shop and it will show here.</div></div>
 </div>
 
+<!-- BOTTOM NAV - FACEBOOK STYLE - STAYS SAME ON ALL SCREENS -->
 <div class="bottom-nav">
   <button onclick="goHome()"><b>🏠</b>Home</button>
   <button onclick="goJobs()"><b>💼</b>Work</button>
@@ -57,10 +61,12 @@
   <button onclick="goADA()"><b>🔵</b>ADA</button>
 </div>
 
+<!-- ADA FLOAT - ABOVE BOTTOM NAV, NEVER COVERS SEND -->
+<button id="ada-float" onclick="goADA()">ADA</button>
 <div id="toast"></div>
 
 <script>
-// --- BASE HELPERS - Must exist before build1.js / build2.js ---
+// --- BASE HELPERS - KEPT ---
 window.USER = {name:"You", gender:"", age:0};
 try{ var su=JSON.parse(localStorage.getItem("ziro_user")||"{}"); if(su.name) USER=su; }catch(e){}
 window.B = 1419;
@@ -91,41 +97,42 @@ window.updateLGA=function(prefix){
   var list=NG_STATES[st]||[];
   el.innerHTML="<option value=''>Select LGA...</option>"+list.map(function(l){return "<option>"+l+"</option>"}).join("");
 };
-window.goHome=function(){
-  wipe();
-  var bal=(typeof B!=="undefined"?B:1419);
-  document.getElementById("app").innerHTML=
-  "<h2>🏠 ZIRO Home - Live Feed</h2><p>Balance: <b>"+bal+" iCoin</b> • 1 iCoin = ₦100 • Every new Job / Errand / Room appears here instantly.</p>"+
-  "<button class='btn btn-green' onclick='goMyDashboard()'>👤 My Personal Dashboard - Post Job / Errand / iCoin Shop</button>"+
-  "<button class='btn btn-green' onclick='goJobs()'>💼 Find Work - Chat Only</button>"+
-  "<button class='btn btn-green' onclick='goMarket()'>🛒 Marketplace</button>"+
-  "<button class='btn btn-green' onclick='goRooms()'>💬 Rooms - Live</button>"+
-  "<button class='btn btn-green' onclick='openFullChat(\"Ada Okafor\",\"Cleaner\")'>💬 Test Fullscreen Chat - Ada Okafor</button>"+
-  "<h3>🔴 Platform Home Feed - Live</h3><div id='live-feed'></div>"+
-  "<h3>🔔 My Personal Notifications (Available users only)</h3><div id='personal-notif'></div>";
-  if(typeof renderLiveFeed=="function") renderLiveFeed();
-  if(typeof renderPersonalNotif=="function") renderPersonalNotif();
-};
 window.goOffice=function(){ goMyDashboard(); };
-// Fallbacks if builds not loaded yet
-window.goMyDashboard=window.goMyDashboard||function(){toast("build1.js not loaded - check v71/build1.js exists");};
+// Fallbacks - tells you which build file is missing
+window.goMyDashboard=window.goMyDashboard||function(){toast("build5.js not loaded - check v71/build5.js");};
+window.goHome=window.goHome||function(){toast("build5.js not loaded");};
+window.goADA=window.goADA||function(){toast("build5.js not loaded");};
+window.goICoinShop=window.goICoinShop||function(){toast("build1.js not loaded");};
 window.goGM=window.goGM||function(){toast("build1.js not loaded");};
 window.goCEO=window.goCEO||function(){toast("build1.js not loaded");};
-window.goADA=window.goADA||function(){toast("build1.js not loaded");};
-window.goICoinShop=window.goICoinShop||function(){toast("build1.js not loaded");};
-window.openFullChat=window.openFullChat||function(){toast("build1.js not loaded");};
-window.goJobs=window.goJobs||function(){toast("build2.js not loaded - check v71/build2.js exists");};
-window.goMarket=window.goMarket||function(){toast("build2.js not loaded");};
-window.goRooms=window.goRooms||function(){toast("build2.js not loaded");};
+window.openFullChat=window.openFullChat||function(){toast("build5.js not loaded");};
+window.goJobs=window.goJobs||function(){toast("build5.js not loaded");};
+window.goMarket=window.goMarket||function(){toast("build5.js not loaded");};
+window.goRooms=window.goRooms||function(){toast("build5.js not loaded");};
+window.goSellItem=window.goSellItem||function(){toast("build5.js not loaded");};
+window.goMyListings=window.goMyListings||function(){toast("build2.js not loaded");};
+window.goPostProperty=window.goPostProperty||function(){toast("build5.js not loaded");};
+window.goFollowers=window.goFollowers||function(){toast("build3.js not loaded");};
+window.goChallenge=window.goChallenge||function(){toast("build3.js not loaded");};
+window.goGift=window.goGift||function(){toast("build3.js not loaded");};
+window.goInterview=window.goInterview||function(){toast("build3.js not loaded");};
+window.goHorsemen=window.goHorsemen||function(){toast("build3.js not loaded");};
+window.goBoost=window.goBoost||function(){toast("build3.js not loaded");};
+window.goSkillBoost=window.goSkillBoost||function(){toast("build3.js not loaded");};
+window.goSignupFix=window.goSignupFix||function(){toast("build4.js not loaded");};
 </script>
 
-<!-- BUILD 1 + BUILD 2 - LAST, WINS -->
+<!-- ALL BUILDS - COMBINED - ORDER MATTERS - BUILD 5 LAST, WINS LAYOUT -->
 <script src="build1.js?v=2"></script>
 <script src="build2.js?v=2"></script>
+<script src="build3.js?v=1"></script>
+<script src="build4.js?v=1"></script>
+<script src="build5.js?v=1"></script>
 
 <script>
 window.addEventListener("load", function(){
   setTimeout(function(){
+    var tb=document.getElementById("top-bal"); if(tb && typeof B!=="undefined") tb.textContent=B+" iCoin";
     if(typeof renderLiveFeed=="function") renderLiveFeed();
     if(typeof renderPersonalNotif=="function") renderPersonalNotif();
   },500);
