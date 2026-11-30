@@ -1,25 +1,65 @@
-/* ZIRO - NATIONWIDE - CLEAN */
-body{background:#F6F1E7;font-family:system-ui,-apple-system,sans-serif;margin:0;padding-bottom:90px}
-header{background:#0A3D2A;color:#fff;padding:14px 12px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:10}
-header b{font-size:20px;letter-spacing:1px}
-.bal{background:#C9A86A;color:#071F15;padding:6px 10px;border-radius:20px;font-weight:700;font-size:13px;margin-left:auto}
-.sos-btn{background:#E53935;color:#fff;border:0;padding:7px 12px;border-radius:20px;font-weight:700}
-.avatar{background:#C9A86A;color:#071F15;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
-#app{max-width:520px;margin:12px auto;padding:0 12px}
-.hero{background:#0A3D2A;color:#fff;border-radius:0 0 20px 20px;padding:18px 14px;margin:-12px -12px 12px -12px}
-.hero h2{color:#fff !important;margin:0;font-size:22px}
-.hero p{color:#C9A86A;margin:4px 0 0}
-.card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 4px 14px rgba(0,0,0,.08);border-left:4px solid #C9A86A}
-h2{color:#0A3D2A}
-h3{color:#0A3D2A;border-bottom:2px solid #C9A86A;padding-bottom:4px}
-.btn,.pill{border:0;border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer}
-.btn{width:100%;margin:8px 0}
-.pill{background:#0A3D2A;color:#fff;padding:8px 12px;margin:4px 2px}
-.pill.gold{background:#C9A86A;color:#071F15}
-.pill.dark{background:#071F15;color:#fff}
-.pill.red{background:#E53935;color:#fff}
-.inp{width:100%;padding:13px;border:1px solid #DDD;border-radius:12px;margin:7px 0;box-sizing:border-box;font-size:15px;background:#fff}
+/* ZIRO V8 DESIGN KIT LOCKED - Off-White #F7F7F5 / Green #0A3D2A / Gold #FFC007 / Red #D22626 */
+*{box-sizing:border-box}
+body{background:#F7F7F5;font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;padding-bottom:100px;color:#1A1A1A}
+header{background:#0A3D2A;color:#fff;padding:14px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;border-bottom:3px solid #FFC007}
+header b{font-size:22px;letter-spacing:.5px}
+header b i{color:#FFC007;font-style:normal}
+.bal{background:#FFC007;color:#071F15;padding:6px 12px;border-radius:20px;font-weight:800;font-size:14px;margin-left:auto}
+.sos-btn{background:#D22626;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:800}
+.avatar{background:#FFC007;color:#071F15;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;overflow:hidden}
+#app{max-width:560px;margin:0 auto;padding:12px}
+h1,h2{color:#0A3D2A;margin:8px 0 4px}
+h3{color:#0A3D2A;border-bottom:2px solid #FFC007;padding-bottom:5px;margin:18px 0 8px}
+p{color:#555;font-size:14px;line-height:1.5}
+.search{background:#fff;border-radius:14px;padding:13px 14px;display:flex;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:10px 0}
+.search input{border:0;outline:0;width:100%;font-size:15px;background:transparent}
+.card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 3px 12px rgba(0,0,0,.06);border:1px solid #EEE9DD}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.stat{background:#fff;border-radius:14px;padding:14px;border:1px solid #EEE9DD}
+.stat small{color:#777;font-size:12px}
+.stat b{font-size:28px;color:#0A3D2A;display:block;margin-top:2px}
+.folder{background:#fff;border-radius:16px;padding:12px;margin:12px 0;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.folder-title{font-weight:800;color:#0A3D2A;margin-bottom:10px;display:flex;justify-content:space-between}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#FFFEFA;border:1px solid #E8DDC8;border-radius:14px;padding:14px 6px;text-align:center;cursor:pointer}
+.tile b{display:block;color:#0A3D2A;font-size:13px;margin-top:4px}
+.tile small{color:#888;font-size:11px}
+.tile .ico{font-size:24px}
+.btn{width:100%;border:0;border-radius:12px;padding:14px;font-weight:800;cursor:pointer;margin:8px 0;font-size:15px}
+.btn-green,.btn-primary{background:#0A3D2A;color:#fff}
+.btn-gold{background:#FFC007;color:#071F15}
+.btn-white,.btn-outline{background:#F7F7F5;color:#8A6D00;border:1.5px solid #FFC007}
+.btn-red,.btn-sos{background:#D22626;color:#fff}
+.pill{border:0;border-radius:20px;padding:8px 12px;font-weight:700;cursor:pointer;margin:3px}
+.pill.green{background:#0A3D2A;color:#fff}
+.pill.gold{background:#FFC007;color:#071F15}
+.pill.white{background:#fff;color:#0A3D2A;border:1px solid #FFC007}
+.pill.red{background:#D22626;color:#fff}
+.inp{width:100%;padding:13px;border:1px solid #DDD;border-radius:12px;margin:7px 0;font-size:15px;background:#fff}
+.badge{display:inline-block;background:#FFF3D6;color:#7A5A1A;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-green{background:#E6F4EB;color:#0A3D2A;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-gold{background:#FFF8D6;color:#8A6D00;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.profile{display:flex;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px}
+.profile img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #FFC007}
+.wallet{background:#fff;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+.wallet b{font-size:22px;color:#0A3D2A}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 4px;border-top:1px solid #EEE;z-index:20}
 nav button{background:none;border:0;font-size:11px;color:#0A3D2A;padding:6px}
-nav button.plus{background:#0A3D2A;color:#fff;width:48px;height:48px;border-radius:50%;margin-top:-22px;font-size:24px}
-.fab{position:fixed;right:14px;bottom:78px;background:#C9A86A;color:#071F15;width:52px;height:52px;border-radius:50%;border:0;font-weight:900;font-size:20px;z-index:20}
+nav button.plus{background:#0A3D2A;color:#fff;width:48px;height:48px;border-radius:50%;margin-top:-24px;font-size:26px}
+.fab-chioma{position:fixed;left:14px;bottom:78px;background:#0A3D2A;color:#fff;padding:10px 16px;border-radius:30px;border:0;font-weight:800;font-size:14px;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.fab-sos{position:fixed;right:14px;bottom:78px;background:#D22626;color:#fff;padding:12px 20px;border-radius:30px;border:0;font-weight:900;font-size:15px;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.auth-box{background:#fff;border-radius:18px;padding:18px;margin:14px 0;text-align:center}
+.step{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.step span{background:#E6F4EB;color:#0A3D2A;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.step span.active{background:#0A3D2A;color:#fff}
+/* DESKTOP ADMIN - Folders Left */
+@media(min-width:700px){
+  #app{max-width:1100px}
+  .admin-layout{display:flex;gap:16px;align-items:flex-start}
+  .admin-sidebar{width:250px;flex-shrink:0;background:#fff;border-radius:16px;padding:14px;position:sticky;top:70px}
+  .admin-sidebar button{display:block;width:100%;text-align:left;background:transparent;border:0;padding:12px;border-radius:10px;font-weight:600;cursor:pointer}
+  .admin-sidebar button.active{background:#0A3D2A;color:#fff}
+  .admin-main{flex:1}
+  .stat-grid{grid-template-columns:1fr 1fr 1fr 1fr}
+    }
