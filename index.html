@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZIRO V7.0 - PROPERTY + ROOMS TEST</title>
+<title>ZIRO V7.0 - PROPERTY + ROOMS + MARKET TEST</title>
 <script src="https://checkout.flutterwave.com/v3.js"></script>
 <link rel="stylesheet" href="../style.css">
 </head>
@@ -15,7 +15,7 @@
   <div class="avatar" onclick="goOffice()">A</div>
 </header>
 
-<div id="app">Loading ZIRO V7.0 Property + Rooms Test...</div>
+<div id="app">Loading ZIRO V7.0 Property + Rooms + Market Test...</div>
 
 <button class="fab" onclick="chioma()">C</button>
 
@@ -26,12 +26,14 @@
   <button onclick="goErrands()">Errands</button>
   <button onclick="goProperty()">Property</button>
   <button onclick="goRooms()">Rooms</button>
+  <button onclick="goMarket()">Market</button>
 </nav>
 
 <script src="../app.js"></script>
 <script src="../features.js"></script>
 <script src="property.js"></script>
 <script src="rooms.js"></script>
+<script src="market.js"></script>
 <script>
 setTimeout(function() {
   if (typeof CEO !== "undefined" && !CEO.props) {
@@ -45,6 +47,13 @@ setTimeout(function() {
     CEO.rooms = [
       { host: "CHIOMA", title: "How to Get Cleaning Jobs Fast", live: 12, st: "Live" },
       { host: "Ada Okafor", title: "Abuja Workers Meetup", live: 8, st: "Live" }
+    ];
+    try { localStorage.setItem("ziro_ceo", JSON.stringify(CEO)); } catch(e) {}
+  }
+  if (typeof CEO !== "undefined" && !CEO.market) {
+    CEO.market = [
+      { title: "iPhone 12 - Neatly Used", cat: "Phone", area: "Wuse 2", price: "180000", owner: "Musa Bello", status: "For Sale" },
+      { title: "Sofa Set - 3 Seater", cat: "Home", area: "Garki", price: "120000", owner: "Ada Okafor", status: "For Sale" }
     ];
     try { localStorage.setItem("ziro_ceo", JSON.stringify(CEO)); } catch(e) {}
   }
