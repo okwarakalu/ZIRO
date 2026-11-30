@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZIRO V7.0 - PROPERTY TEST</title>
+<script src="https://checkout.flutterwave.com/v3.js"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <b>ZIRO V7.0 TEST</b>
+  <span class="bal" id="bal">120 iCoin</span>
+  <button class="sos-btn" onclick="sos()">SOS</button>
+  <div class="avatar" onclick="goOffice()">A</div>
+</header>
+
+<div id="app">Loading ZIRO V7.0 Property Test...</div>
+
+<button class="fab" onclick="chioma()">C</button>
+
+<nav>
+  <button onclick="goHome()">Home</button>
+  <button onclick="goJobs()">Jobs</button>
+  <button class="plus" onclick="goPost()">+</button>
+  <button onclick="goErrands()">Errands</button>
+  <button onclick="goProperty()">Property</button>
+</nav>
+
+<script src="../app.js"></script>
+<script src="../features.js"></script>
+<script src="property.js"></script>
+<script>
+setTimeout(function() {
+  if (typeof CEO !== "undefined" && !CEO.props) {
+    CEO.props = [
+      { title: "3-Bed Flat - Wuse 2", type: "Flat", area: "Wuse 2", price: "2500000", owner: "Ada Okafor", status: "For Sale" },
+      { title: "Plot of Land - Lugbe", type: "Land", area: "Lugbe", price: "1800000", owner: "Musa Bello", status: "For Sale" }
+    ];
+    try { localStorage.setItem("ziro_ceo", JSON.stringify(CEO)); } catch(e) {}
+  }
+}, 500);
+</script>
+</body>
+</html>
