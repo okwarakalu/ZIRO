@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZIRO V8 - FOLDERS + SEPARATION</title>
+<title>ZIRO V8 - FOLDERS WORK</title>
 <script src="https://checkout.flutterwave.com/v3.js"></script>
-<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="design.css?v=8">
 </head>
 <body>
 <header>
@@ -15,7 +15,7 @@
   <div class="avatar" onclick="goOffice()">A</div>
 </header>
 
-<div id="app">Loading ZIRO V8 - Folders + Separation...</div>
+<div id="app">Loading ZIRO V8 - Folders Work...</div>
 
 <nav>
   <button onclick="goHome()">🏠<br>Home</button>
@@ -31,10 +31,11 @@
 <script src="rooms.js"></script>
 <script src="market.js"></script>
 <script src="fix.js"></script>
-<script src="folders.js"></script>
-<script src="separation.js"></script>
+<script src="folders.js?v=8"></script>
+<script src="separation.js?v=8"></script>
+<script src="folders_admin.js?v=8"></script>
 <script>
-// CLEAN BAD MARKET DATA - phone as price
+// CLEAN BAD MARKET DATA - phone as price + SEED
 setTimeout(function(){
   try{
     if(typeof CEO!=="undefined"&&CEO.market){
@@ -42,7 +43,6 @@ setTimeout(function(){
       localStorage.setItem("ziro_ceo",JSON.stringify(CEO));
     }
   }catch(e){}
-  // CLEAN BAD PROPS / ROOMS SEED
   try{
     if(typeof CEO!=="undefined"&&!CEO.props){
       CEO.props=[
