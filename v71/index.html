@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ZIRO v71 - TEST - Combined Build 1+2+5+34</title>
+<title>ZIRO v71 - TEST - Retain + Build 6 Fix Only</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#F7F7F5;color:#111;padding-bottom:100px}
@@ -34,22 +34,22 @@
 </head>
 <body>
 
-<!-- FIRST SCREEN - CLEAN - LIKE FACEBOOK -->
+<!-- FIRST SCREEN - RETAINED - CLEAN - LIKE FACEBOOK -->
 <div id="app">
   <div style="background:#0A3D2A;color:#fff;padding:16px;border-radius:14px">
     <h2 style="margin:0">ZIRO <span style="background:#FFC007;color:#000;padding:2px 8px;border-radius:20px;font-size:13px">v71 TEST</span></h2>
-    <p style="margin:6px 0 0;color:#B5E8C5">My Home = Personal • Platform Home = All Users • Build 1+2+5+34 Combined</p>
-    <p style="margin:6px 0 0;font-size:13px">Balance: <b id="top-bal">1419 iCoin</b> • 1 iCoin = ₦100</p>
+    <p style="margin:6px 0 0;color:#B5E8C5">My Home = Personal • Platform Home = All Users • Retain What Is Right + Build 6 Fix Only</p>
+    <p style="margin:6px 0 0;font-size:13px">Balance: <b id="top-bal">1519 iCoin</b> • 1 iCoin = ₦100</p>
   </div>
   <button class="btn btn-green" onclick="goMyDashboard()">👤 My Home - Personal</button>
-  <button class="btn btn-green" onclick="goHome()">🏠 Platform Home - Live Feed</button>
+  <button class="btn btn-green" onclick="goHome()">🏠 Platform Home - Company + Live Feed</button>
   <button class="btn btn-white" onclick="goSignupFix()">📝 Sign Up - Gender + DOB (Permanent, Age Auto)</button>
-  <p style="font-size:13px;color:#666">Use bottom nav to move: Home = Platform Feed, Work = Workers, Shop = Sell, Rooms = Rooms, My Home = Your Personal Page, ADA = Assistant.<br>Each screen shows ONLY its own content.</p>
+  <p style="font-size:13px;color:#666">Use bottom nav: Home = Platform Feed, Work = Workers, Shop = Sell, Rooms = Rooms, My Home = Your Personal Page, ADA = Assistant.<br>Each screen shows ONLY its own content.</p>
   <h3>🔴 Platform Feed Preview</h3>
   <div id="live-feed"><div class="card">No live updates yet. Post a Job / Errand / Property / Shop and it will show here.</div></div>
 </div>
 
-<!-- BOTTOM NAV - FACEBOOK STYLE -->
+<!-- BOTTOM NAV - RETAINED -->
 <div class="bottom-nav">
   <button onclick="goHome()"><b>🏠</b>Home</button>
   <button onclick="goJobs()"><b>💼</b>Work</button>
@@ -64,11 +64,11 @@
 <div id="toast"></div>
 
 <script>
-// --- BASE HELPERS ---
+// --- BASE HELPERS - RETAINED ---
 window.USER = {name:"You", gender:"", age:0};
 try{ var su=JSON.parse(localStorage.getItem("ziro_user")||"{}"); if(su.name) USER=su; }catch(e){}
-window.B = 1419;
-try{ var sb=parseInt(localStorage.getItem("ziro_balance")||"1419"); if(!isNaN(sb)) B=sb; }catch(e){}
+window.B = 1519;
+try{ var sb=parseInt(localStorage.getItem("ziro_balance")||"1519"); if(!isNaN(sb)) B=sb; }catch(e){}
 window.CEO = {market:[], rooms:[]};
 try{ var sc=JSON.parse(localStorage.getItem("ziro_ceo")||"{}"); if(sc.market) CEO=sc; }catch(e){}
 window.wipe=function(){ var a=document.getElementById("app"); if(a) a.innerHTML=""; };
@@ -79,7 +79,7 @@ window.toast=function(m){
 };
 window.NG_STATES={
   "Lagos":["Ikeja","Lekki","Surulere","Yaba"],
-  "Abuja FCT":["Wuse 2","Garki","Maitama","Nyanya","Kubwa"],
+  "FCT - Abuja":["Wuse 2","Garki","Maitama","Nyanya","Kubwa"],
   "Kano":["Fagge","Nassarawa","Dala"],
   "Enugu":["Enugu North","Enugu South"],
   "Rivers":["Port Harcourt","Obio-Akpor"],
@@ -96,35 +96,36 @@ window.updateLGA=function(prefix){
   el.innerHTML="<option value=''>Select LGA...</option>"+list.map(function(l){return "<option>"+l+"</option>"}).join("");
 };
 window.goOffice=function(){ goMyDashboard(); };
-// Fallbacks - tells you which file is missing
-window.goMyDashboard=window.goMyDashboard||function(){toast("build5.js not loaded - check v71/build5.js");};
+// Fallbacks - Build 6 will override these with working versions
+window.goMyDashboard=window.goMyDashboard||function(){toast("build5.js not loaded");};
 window.goHome=window.goHome||function(){toast("build5.js not loaded");};
-window.goADA=window.goADA||function(){toast("build5.js not loaded");};
+window.goADA=window.goADA||function(){toast("build6.js not loaded");};
 window.goICoinShop=window.goICoinShop||function(){toast("build1.js not loaded");};
 window.goGM=window.goGM||function(){toast("build1.js not loaded");};
 window.goCEO=window.goCEO||function(){toast("build1.js not loaded");};
-window.openFullChat=window.openFullChat||function(){toast("build5.js not loaded");};
+window.openFullChat=window.openFullChat||function(){toast("build6.js not loaded");};
 window.goJobs=window.goJobs||function(){toast("build5.js not loaded");};
-window.goMarket=window.goMarket||function(){toast("build5.js not loaded");};
+window.goMarket=window.goMarket||function(){toast("build6.js not loaded");};
 window.goRooms=window.goRooms||function(){toast("build5.js not loaded");};
-window.goSellItem=window.goSellItem||function(){toast("build5.js not loaded");};
+window.goSellItem=window.goSellItem||function(){toast("build6.js not loaded");};
 window.goMyListings=window.goMyListings||function(){toast("build2.js not loaded");};
-window.goPostProperty=window.goPostProperty||function(){toast("build5.js not loaded");};
-window.goFollowers=window.goFollowers||function(){toast("build34.js not loaded - check v71/build34.js");};
-window.goChallenge=window.goChallenge||function(){toast("build34.js not loaded");};
-window.goGift=window.goGift||function(){toast("build34.js not loaded");};
-window.goInterview=window.goInterview||function(){toast("build34.js not loaded");};
-window.goHorsemen=window.goHorsemen||function(){toast("build34.js not loaded");};
-window.goBoost=window.goBoost||function(){toast("build34.js not loaded");};
-window.goSkillBoost=window.goSkillBoost||function(){toast("build34.js not loaded");};
-window.goSignupFix=window.goSignupFix||function(){toast("build34.js not loaded");};
+window.goPostProperty=window.goPostProperty||function(){toast("build6.js not loaded");};
+window.goFollowers=window.goFollowers||function(){toast("build6.js not loaded");};
+window.goChallenge=window.goChallenge||function(){toast("build6.js not loaded");};
+window.goGift=window.goGift||function(){toast("build6.js not loaded");};
+window.goInterview=window.goInterview||function(){toast("build6.js not loaded");};
+window.goHorsemen=window.goHorsemen||function(){toast("build6.js not loaded");};
+window.goBoost=window.goBoost||function(){toast("build6.js not loaded");};
+window.goSkillBoost=window.goSkillBoost||function(){toast("build6.js not loaded");};
+window.goSignupFix=window.goSignupFix||function(){toast("build6.js not loaded");};
 </script>
 
-<!-- ALL BUILDS - ORDER MATTERS - BUILD 34 LAST, SO SIGNUP / GIFT / BOOST WIN -->
+<!-- ALL BUILDS - ORDER MATTERS - BUILD 6 LAST, WINS THE 6 FIXES ONLY -->
 <script src="build1.js?v=2"></script>
 <script src="build2.js?v=2"></script>
 <script src="build5.js?v=1"></script>
 <script src="build34.js?v=1"></script>
+<script src="build6.js?v=1"></script>
 
 <script>
 window.addEventListener("load", function(){
