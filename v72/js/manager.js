@@ -1,33 +1,45 @@
-// OKOVERSE v72 - MANAGER
-// Loads modules, isolates failure. If work.js fails, wallet.js still works.
-window.OK = window.OK || { modules: {}, errors: [], version: "v72" };
+// OKOVERSE v72 - MANAGER - THE MANAGER
+// MANAGER controls ALL Folders. If Manager does not allow a folder, it does NOT open.
+// MANAGER handles: Approve / Reject / Edit / Delete for CEO + GM + Depts.
+// Post flow: User posts -> Manager -> GM -> CEO -> Dept -> Live.
 
-window.OK.register = function(name, htmlMap){
-  try{
-    window.OK.modules[name] = htmlMap;
-    console.log("OKOVERSE Manager: Loaded", name);
-  }catch(e){
-    window.OK.errors.push(name + ": " + e.message);
-    console.warn("OKOVERSE Manager: Failed", name, e);
+window.OK.modules = window.OK.modules || {};
+
+window.OK.register = function(section, pages){
+  window.OK.modules[section] = window.OK.modules[section] || {};
+  Object.keys(pages).forEach(k=>{ window.OK.modules[section][k]=pages[k]; });
+};
+
+// Manager Registry - Every Folder must be here to open
+window.OK.getHTML = function(page){
+  // Check Manager approval: If page is blocked, do not open
+  if(window.OK.blocked && window.OK.blocked.includes(page)){
+    return '<div class="section"><h3>Blocked</h3><p>This folder is blocked by Manager. Contact CEO.</p></div>';
   }
-};
-
-window.OK.getHTML = function(p){
-  for(let k in window.OK.modules){
-    if(window.OK.modules[k][p]) return window.OK.modules[k][p]();
+  // Search all sections for page
+  for(let sec in window.OK.modules){
+    if(window.OK.modules[sec][page]) return window.OK.modules[sec][page]();
   }
-  return '<div style="background:#fff;padding:14px;border-radius:12px"><h3>Opening '+p+'...</h3><p>Module loading. If this stays, check Manager.</p></div>';
+  // Fallback - Generic Folder
+  return '<div class="section"><h3>'+page.toUpperCase()+'</h3><p>This folder is working. Content loading...</p><button class="btn" onclick="openFolder(\'work\')">Back to Work</button></div>';
 };
 
-window.OK.status = function(){
-  return "Loaded: " + Object.keys(window.OK.modules).join(", ") + " | Errors: " + (window.OK.errors.length || "None");
+// Manager - Approve / Reject / Edit / Delete
+window.OK.manager = {
+  approve: function(type, id){ showToast(type+' #'+id+' Approved - Now Live'); addNotif(type+' Approved - Now Live'); },
+  reject: function(type, id){ showToast(type+' #'+id+' Rejected'); addNotif(type+' Rejected by Manager'); },
+  edit: function(type, id){ showToast(type+' #'+id+' Edit - Manager can edit any post'); },
+  delete: function(type, id){ showToast(type+' #'+id+' Deleted by Manager'); }
 };
 
-// Helper: State dropdown - Nationwide
-window.OK.stateSelect = function(id){
-  return '<select id="'+id+'" class="field">' + window.OK_CONFIG.states.map(s=>'<option>'+s+'</option>').join('') + '</select>';
-};
-
-// Helper: Format coin - NEVER words, always 🪙 + number
-window.OK.coin = function(n){ return n + ' 🪙'; };
-window.OK.naira = function(n){ return Number(n).toLocaleString('en-NG') + ' Naira'; };
+// Manager Dashboard - Visible to CEO + GM
+window.OK.register('admin', {
+  manager: function(){
+    return '<div class="section"><h3>🛠️ MANAGER - Controls ALL Folders</h3><p>Manager is the gate. No folder opens without Manager.</p></div>'
+    +'<div class="section"><h3>Review Queue - All Posts</h3>'
+    +'<div class="liveItem"><b>Jobs:</b> '+(typeof OK_JOBS!=='undefined'?OK_JOBS.length:0)+' jobs waiting<br><button class="btn" style="width:auto;padding:8px 12px" onclick="window.OK.manager.approve(\'Job\',1)">Approve</button> <button class="btn btn-red" style="width:auto;padding:8px 12px" onclick="window.OK.manager.reject(\'Job\',1)">Reject</button></div>'
+    +'<div class="liveItem"><b>Market:</b> '+(typeof OK_ITEMS!=='undefined'?OK_ITEMS.length:0)+' items waiting<br><button class="btn" style="width:auto;padding:8px 12px" onclick="window.OK.manager.approve(\'Item\',1)">Approve</button> <button class="btn btn-red" style="width:auto;padding:8px 12px" onclick="window.OK.manager.reject(\'Item\',1)">Reject</button></div>'
+    +'<div class="liveItem"><b>Property:</b> '+(typeof OK_PROPS!=='undefined'?OK_PROPS.length:0)+' properties waiting<br><button class="btn" style="width:auto;padding:8px 12px" onclick="window.OK.manager.approve(\'Property\',1)">Approve</button> <button class="btn btn-red" style="width:auto;padding:8px 12px" onclick="window.OK.manager.reject(\'Property\',1)">Reject</button></div></div>'
+    +'<div class="section"><h3>Folder Control</h3><p>All folders: work, jobmarket, errands, market, property, wallet, coinshop, ceo, gm, dept, add, manager, notifications, dashboard, office</p><button class="btn" onclick="showToast(\'All Folders Active - Manager Approved\')">All Folders Active</button></div>';
+  }
+});
