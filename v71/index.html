@@ -3,140 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ZIRO v71 - TEST - Retain + Build 6 Fix Only</title>
+<title>OKOVERSE - My Home - Direct Pay</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#F7F7F5;color:#111;padding-bottom:100px}
-  #app{padding:12px;max-width:520px;margin:0 auto}
-  h2{margin:10px 0}
-  .card{background:#fff;border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
-  .btn{display:block;width:100%;padding:13px;border:none;border-radius:12px;font-weight:700;font-size:15px;margin:8px 0;cursor:pointer}
-  .btn-green{background:#0A3D2A;color:#fff}
-  .btn-white{background:#fff;color:#111;border:1px solid #ddd}
-  .pill{padding:8px 12px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;margin:4px 2px}
-  .pill.green{background:#0A3D2A;color:#fff;border-color:#0A3D2A}
-  .pill.gold{background:#FFC007;color:#000;border-color:#FFC007;font-weight:700}
-  .inp{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0;font-size:15px;background:#fff}
-  .badge-green{background:#E8F5E9;color:#0A3D2A;padding:3px 8px;border-radius:20px;font-size:12px}
-  .bottom-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px 0;z-index:9990}
+  #app{max-width:520px;margin:0 auto;background:#fff;min-height:100vh}
+  .top-green{background:#0A3D2A;color:#fff;padding:22px 18px 55px;border-radius:0 0 22px 22px;display:flex;justify-content:space-between;align-items:flex-start}
+  .top-green h1{margin:0;font-size:34px}
+  .top-green p{margin:4px 0 0;font-size:15px}
+  .top-user{text-align:center}
+  .top-user img{width:58px;height:58px;border-radius:50%;border:3px solid #fff}
+  .top-user div{font-size:11px;margin-top:4px;letter-spacing:1px}
+  .sos{position:absolute;right:14px;top:138px;width:62px;height:62px;border-radius:50%;background:#E53935;color:#fff;border:3px solid #fff;font-weight:800;font-size:18px;cursor:pointer}
+  .profile{padding:18px 16px 8px;display:flex;gap:16px;position:relative}
+  .profile img{width:128px;height:128px;border-radius:50%;object-fit:cover}
+  .profile-info h2{margin:6px 0 2px;font-size:28px}
+  .profile-info p{margin:0;font-size:16px}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .pill{border:1px solid #ddd;border-radius:20px;padding:6px 10px;font-size:12px;background:#fff}
+  .passport{font-size:12px;color:#444;margin-top:10px}
+  .card{background:#fff;border:1px solid #F0F0F0;border-radius:16px;padding:14px;margin:14px 16px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+  .wallet-top{display:flex;justify-content:space-between;align-items:center}
+  .wallet-top b{font-size:20px}
+  .wallet-top span{font-size:20px;font-weight:800;color:#0A3D2A}
+  .wallet-btns{display:flex;gap:10px;margin-top:14px}
+  .wbtn{flex:1;padding:11px;border-radius:12px;border:1px solid #ddd;background:#fff;font-weight:700;font-size:15px;cursor:pointer}
+  .direct-pay{background:#E8F5E9;border:1px solid #B5E8C5;border-radius:12px;padding:12px;margin:14px 16px;font-size:14px;line-height:1.5}
+  .direct-pay b{color:#0A3D2A}
+  .row2{display:flex;gap:10px;margin:0 16px}
+  .btn-green{flex:1;background:#0A8A4A;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer}
+  .btn-white{flex:1.4;background:#fff;border:1.5px solid #111;padding:12px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer}
+  .section-title{font-size:22px;font-weight:800;margin:20px 16px 10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .merit{font-size:13px;font-weight:700;background:#FFD97A;border:1px dashed #C99A2B;padding:7px 10px;border-radius:8px}
+  .folders{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;padding:0 16px 20px}
+  .folder{background:#fff;border:1px solid #EEE;border-radius:14px;padding:14px 6px 10px;text-align:center;cursor:pointer}
+  .folder b{display:block;font-size:22px;margin-bottom:6px}
+  .folder span{font-size:12px;font-weight:600;display:block}
+  .bottom-nav{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px 0}
   .bottom-nav button{background:none;border:none;font-size:12px;cursor:pointer}
-  .bottom-nav b{display:block;font-size:18px}
+  .plus{width:54px;height:54px;border-radius:50%;background:#0A3D2A;color:#fff;font-size:28px;border:none;margin-top:-22px}
   #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:#111;color:#fff;padding:10px 16px;border-radius:20px;z-index:10000;display:none;max-width:90%;text-align:center}
-  #ada-float{position:fixed;right:12px;bottom:82px;width:58px;height:58px;border-radius:50%;background:#0A3D2A;color:#fff;border:2px solid #FFC007;font-weight:800;z-index:9000;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-  .chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 140px)}
-  .chat-head{position:sticky;top:0;background:#0A3D2A;color:#fff;padding:10px;border-radius:12px;display:flex;align-items:center;gap:10px;z-index:10}
-  .chat-msgs{flex:1;overflow:auto;padding:10px;background:#F7F7F5;border-radius:12px;margin:10px 0}
-  .chat-input-row{position:sticky;bottom:0;background:#fff;padding:8px;border-top:1px solid #eee;display:flex;gap:8px;align-items:center;z-index:10}
-  .chat-input-row input{flex:1;padding:12px;border:1px solid #ddd;border-radius:20px}
-  .chat-mic{width:44px;height:44px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:20px;cursor:pointer;flex-shrink:0}
-  .chat-send{background:#0A3D2A;color:#fff;border:none;padding:12px 16px;border-radius:20px;font-weight:700;cursor:pointer;flex-shrink:0}
 </style>
 </head>
 <body>
-
-<!-- FIRST SCREEN - RETAINED - CLEAN - LIKE FACEBOOK -->
-<div id="app">
-  <div style="background:#0A3D2A;color:#fff;padding:16px;border-radius:14px">
-    <h2 style="margin:0">ZIRO <span style="background:#FFC007;color:#000;padding:2px 8px;border-radius:20px;font-size:13px">v71 TEST</span></h2>
-    <p style="margin:6px 0 0;color:#B5E8C5">My Home = Personal • Platform Home = All Users • Retain What Is Right + Build 6 Fix Only</p>
-    <p style="margin:6px 0 0;font-size:13px">Balance: <b id="top-bal">1519 iCoin</b> • 1 iCoin = ₦100</p>
+<div id="app" style="position:relative">
+  <div class="top-green">
+    <div><h1>OKOVERSE</h1><p>My Home - Personal</p></div>
+    <div class="top-user"><img src="https://i.pravatar.cc/120?img=47"><div>ADA</div></div>
   </div>
-  <button class="btn btn-green" onclick="goMyDashboard()">👤 My Home - Personal</button>
-  <button class="btn btn-green" onclick="goHome()">🏠 Platform Home - Company + Live Feed</button>
-  <button class="btn btn-white" onclick="goSignupFix()">📝 Sign Up - Gender + DOB (Permanent, Age Auto)</button>
-  <p style="font-size:13px;color:#666">Use bottom nav: Home = Platform Feed, Work = Workers, Shop = Sell, Rooms = Rooms, My Home = Your Personal Page, ADA = Assistant.<br>Each screen shows ONLY its own content.</p>
-  <h3>🔴 Platform Feed Preview</h3>
-  <div id="live-feed"><div class="card">No live updates yet. Post a Job / Errand / Property / Shop and it will show here.</div></div>
+  <button class="sos" onclick="goSOS()">SOS</button>
+
+  <div class="profile">
+    <img src="https://i.pravatar.cc/300?img=32">
+    <div class="profile-info">
+      <h2>Ada Okafor</h2>
+      <p>Cleaner • Abuja</p>
+      <div class="pill-row"><span class="pill">🟢 Verified • Gold Elite</span><span class="pill">⭐ Trust Score 850</span></div>
+      <div class="passport">Work Passport • OKOVERSE-NG-004872</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="wallet-top"><b>👛 Wallet</b><span>120 Okoverse Icon</span></div>
+    <div class="wallet-btns">
+      <button class="wbtn" onclick="goBuy()">⬇ Buy</button>
+      <button class="wbtn" onclick="goSend()">→ Send</button>
+      <button class="wbtn" onclick="goHistory()">🕒 History</button>
+    </div>
+  </div>
+
+  <!-- DIRECT PAY RULE - REPLACES ESCROW -->
+  <div class="direct-pay">
+    <b>💰 Direct Pay — No Escrow</b><br>
+    OKOVERSE does NOT hold your money.<br>
+    Employer pays Worker <b>directly</b> as agreed — cash, transfer, or Okoverse Icon.<br>
+    Agree price + date before work starts.
+  </div>
+
+  <div class="row2">
+    <button class="btn-green" onclick="shareMerit()">🔗 Share Merit</button>
+    <button class="btn-white" onclick="orderID()">📓 Order Physical ID Card • 100 Coins</button>
+  </div>
+
+  <div class="section-title">Merits <span class="merit">⭐ Top Worker</span><span class="merit">🛡️ Safety Hero</span><span class="merit">✨ 5-Star Streak</span></div>
+
+  <div class="section-title">Folders</div>
+  <div class="folders">
+    <div class="folder" onclick="openFolder('My Wallet')"><b>👛</b><span>My Wallet</span></div>
+    <div class="folder" onclick="openFolder('My Direct Pay')"><b>💰</b><span>My Direct Pay</span></div>
+    <div class="folder" onclick="openFolder('My Jobs')"><b>💼</b><span>My Jobs</span></div>
+    <div class="folder" onclick="openFolder('My Network')"><b>🔗</b><span>My Network</span></div>
+    <div class="folder" onclick="openFolder('My Rooms')"><b>🏠</b><span>My Rooms</span></div>
+    <div class="folder" onclick="openFolder('My Rooms - Chat')"><b>💬</b><span>My Rooms</span></div>
+    <div class="folder" onclick="openFolder('My Reputation')"><b>🛡️</b><span>My Reputation</span></div>
+    <div class="folder" onclick="openFolder('My Reputation - Stars')"><b>⭐</b><span>My Reputation</span></div>
+    <div class="folder" onclick="openFolder('My Merits')"><b>🏅</b><span>My Merits</span></div>
+    <div class="folder" onclick="openFolder('My Safety')"><b>🛡️</b><span>My Safety</span></div>
+    <div class="folder" onclick="openFolder('My Safety - SOS')"><b>⚙️</b><span>My Safety</span></div>
+    <div class="folder" onclick="openFolder('My Settings')"><b>⚙️</b><span>My Settings</span></div>
+  </div>
 </div>
 
-<!-- BOTTOM NAV - RETAINED -->
 <div class="bottom-nav">
-  <button onclick="goHome()"><b>🏠</b>Home</button>
-  <button onclick="goJobs()"><b>💼</b>Work</button>
-  <button onclick="goMarket()"><b>🛒</b>Shop</button>
-  <button onclick="goRooms()"><b>💬</b>Rooms</button>
-  <button onclick="goMyDashboard()"><b>👤</b>My Home</button>
-  <button onclick="goADA()"><b>🔵</b>ADA</button>
+  <button onclick="goHome()">🏠<br>Home</button>
+  <button onclick="goWork()">💼<br>Work</button>
+  <button class="plus" onclick="goPost()">+</button>
+  <button onclick="goShop()">🛒<br>Shop</button>
+  <button onclick="goMe()">👤<br>Me</button>
 </div>
-
-<!-- ADA FLOAT - ABOVE BOTTOM NAV, NEVER COVERS SEND -->
-<button id="ada-float" onclick="goADA()">ADA</button>
 <div id="toast"></div>
-
 <script>
-// --- BASE HELPERS - RETAINED ---
-window.USER = {name:"You", gender:"", age:0};
-try{ var su=JSON.parse(localStorage.getItem("ziro_user")||"{}"); if(su.name) USER=su; }catch(e){}
-window.B = 1519;
-try{ var sb=parseInt(localStorage.getItem("ziro_balance")||"1519"); if(!isNaN(sb)) B=sb; }catch(e){}
-window.CEO = {market:[], rooms:[]};
-try{ var sc=JSON.parse(localStorage.getItem("ziro_ceo")||"{}"); if(sc.market) CEO=sc; }catch(e){}
-window.wipe=function(){ var a=document.getElementById("app"); if(a) a.innerHTML=""; };
-window.toast=function(m){
-  var t=document.getElementById("toast"); if(!t) return;
-  t.textContent=m; t.style.display="block";
-  clearTimeout(window._tt); window._tt=setTimeout(function(){t.style.display="none"},2800);
-};
-window.NG_STATES={
-  "Lagos":["Ikeja","Lekki","Surulere","Yaba"],
-  "FCT - Abuja":["Wuse 2","Garki","Maitama","Nyanya","Kubwa"],
-  "Kano":["Fagge","Nassarawa","Dala"],
-  "Enugu":["Enugu North","Enugu South"],
-  "Rivers":["Port Harcourt","Obio-Akpor"],
-  "Kaduna":["Kaduna North","Kaduna South"]
-};
-window.loc3=function(prefix){
-  var states=Object.keys(NG_STATES).map(function(s){return "<option>"+s+"</option>"}).join("");
-  return "<select class='inp' id='"+prefix+"-state' onchange='updateLGA(\""+prefix+"\")'><option value=''>Select State...</option>"+states+"</select><select class='inp' id='"+prefix+"-area'><option value=''>Select LGA...</option></select>";
-};
-window.updateLGA=function(prefix){
-  var st=document.getElementById(prefix+"-state").value;
-  var el=document.getElementById(prefix+"-area"); if(!el) return;
-  var list=NG_STATES[st]||[];
-  el.innerHTML="<option value=''>Select LGA...</option>"+list.map(function(l){return "<option>"+l+"</option>"}).join("");
-};
-window.goOffice=function(){ goMyDashboard(); };
-// Fallbacks - Build 6 will override these with working versions
-window.goMyDashboard=window.goMyDashboard||function(){toast("build5.js not loaded");};
-window.goHome=window.goHome||function(){toast("build5.js not loaded");};
-window.goADA=window.goADA||function(){toast("build6.js not loaded");};
-window.goICoinShop=window.goICoinShop||function(){toast("build1.js not loaded");};
-window.goGM=window.goGM||function(){toast("build1.js not loaded");};
-window.goCEO=window.goCEO||function(){toast("build1.js not loaded");};
-window.openFullChat=window.openFullChat||function(){toast("build6.js not loaded");};
-window.goJobs=window.goJobs||function(){toast("build5.js not loaded");};
-window.goMarket=window.goMarket||function(){toast("build6.js not loaded");};
-window.goRooms=window.goRooms||function(){toast("build5.js not loaded");};
-window.goSellItem=window.goSellItem||function(){toast("build6.js not loaded");};
-window.goMyListings=window.goMyListings||function(){toast("build2.js not loaded");};
-window.goPostProperty=window.goPostProperty||function(){toast("build6.js not loaded");};
-window.goFollowers=window.goFollowers||function(){toast("build6.js not loaded");};
-window.goChallenge=window.goChallenge||function(){toast("build6.js not loaded");};
-window.goGift=window.goGift||function(){toast("build6.js not loaded");};
-window.goInterview=window.goInterview||function(){toast("build6.js not loaded");};
-window.goHorsemen=window.goHorsemen||function(){toast("build6.js not loaded");};
-window.goBoost=window.goBoost||function(){toast("build6.js not loaded");};
-window.goSkillBoost=window.goSkillBoost||function(){toast("build6.js not loaded");};
-window.goSignupFix=window.goSignupFix||function(){toast("build6.js not loaded");};
+let balance=120;
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',2800)}
+function goSOS(){toast('SOS sent - OKOVERSE Safety team alerted')}
+function goBuy(){toast('Buy Okoverse Icon')}
+function goSend(){toast('Send Okoverse Icon - Direct to person')}
+function goHistory(){toast('Wallet History')}
+function shareMerit(){toast('Merit shared')}
+function orderID(){if(balance>=100){balance-=100;toast('ID Card ordered - 100 Okoverse Icon deducted. Balance: '+balance)}else{toast('Not enough Okoverse Icon')}}
+function openFolder(n){
+  if(n==='My Direct Pay'){toast('Direct Pay - Employer pays Worker directly. OKOVERSE does NOT hold money. Agree price before work.')}
+  else{toast(n+' opening...')}
+}
+function goHome(){toast('OKOVERSE Home')}
+function goWork(){toast('OKOVERSE Work')}
+function goPost(){toast('Post - Job / Errand / Shop / Property')}
+function goShop(){toast('OKOVERSE Shop')}
+function goMe(){toast('You are already on My Home')}
 </script>
-
-<!-- ALL BUILDS - ORDER MATTERS - BUILD 6 LAST, WINS THE 6 FIXES ONLY -->
-<script src="build1.js?v=2"></script>
-<script src="build2.js?v=2"></script>
-<script src="build5.js?v=1"></script>
-<script src="build34.js?v=1"></script>
-<script src="build6.js?v=1"></script>
-<script src="admin_core.js?v=1"></script>
-
-<script>
-window.addEventListener("load", function(){
-  setTimeout(function(){
-    var tb=document.getElementById("top-bal"); if(tb && typeof B!=="undefined") tb.textContent=B+" iCoin";
-    if(typeof renderLiveFeed=="function") renderLiveFeed();
-    if(typeof renderPersonalNotif=="function") renderPersonalNotif();
-  },500);
-});
-</script>
-
 </body>
 </html>
