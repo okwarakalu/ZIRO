@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OKOVERSE V8 - v72</title>
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+
+<!-- LOGIN - Covers everything when logged out. Fix for Logout Bug -->
+<div id="loginScreen" class="login show">
+<div class="loginBox">
+<div style="font-size:48px">🪙</div>
+<h2>OKOVERSE</h2><p>Work • Trade • Earn</p>
+<p style="font-size:12px;color:#666">Sign Up = Become A Worker Automatically</p>
+<input id="loginName" class="field" placeholder="Your Full Name">
+<select id="loginRole" class="field"><option>Worker</option><option>Employer</option><option>CEO</option></select>
+<select id="loginSkill" class="field"><option>Cleaner</option><option>Plumber</option><option>Driver</option><option>Cook</option><option>Electrician</option><option>Carpenter</option><option>Nanny</option><option>Security</option><option>Designer</option></select>
+<input id="loginPhone" class="field" placeholder="Phone - Type valid phone">
+<input id="loginNIN" class="field" placeholder="NIN - 11 digits">
+<input class="field" placeholder="PIN" type="password">
+<label style="font-size:12px"><input type="checkbox" id="agreeTerms"> I Agree to Terms</label>
+<button class="btn" onclick="doLogin()">Login / Sign Up - Become A Worker</button>
+<p style="font-size:11px;color:#E53935;margin-top:8px">RULE: Selfie face MUST match ID face. If not, REJECTED.</p>
+</div></div>
+
+<div id="app">
+<div class="header">
+<div class="logo"><div class="logo-mark" id="userPhotoCircle">O</div><div><b>OKOVERSE</b><br><small>Work • Trade • Earn</small></div></div>
+<div style="display:flex;gap:10px;align-items:center">
+<div class="coin-pill"><span class="coin">🪙</span> <span id="balTop">120</span></div>
+<div class="bellWrap" onclick="openFolder('notifications')">🔔<span id="notifCount" class="notifDot" style="display:none">0</span></div>
+</div></div>
+
+<div class="wrap">
+<!-- PRIVATE PROFILE HOMEPAGE -->
+<div class="section" style="display:flex;gap:12px;align-items:center">
+<img id="userPhotoLarge" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #1B5E3F">
+<div><h3>Hi <span id="userNameTop">Ada</span> - Verified - Trusted</h3><p style="font-size:12px;color:#666">Gold Elite • Trust 850<br>Work Passport: OKOVERSE-NG-004872<br>Location: <span id="userLocationTop">Abuja - Wuse 2</span></p></div>
+</div>
+
+<div class="search">🔍 <input id="searchInput" placeholder="Search jobs, errands, market, property..." oninput="doSearch(this.value)"></div>
+
+<div class="ada"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200"><div class="ada-card"><b>ADA</b><p>Hello Ada I am ADA.</p><span style="color:#0B5E3F;font-weight:800" onclick="openFolder('ada')">Tap to chat with ADA →</span></div></div>
+
+<div class="stats"><div><b id="statWorkers">4</b><small>Live Workers</small></div><div><b id="statJobs">1</b><small>Jobs Open</small></div><div><b id="statErrands">1</b><small>Errands Open</small></div><div><b id="balStat">120</b><small>🪙 Balance</small></div></div>
+
+<h2>Quick actions</h2><div class="quick">
+<button onclick="openFolder('work')"><span>💼</span><small>Find Work</small></button>
+<button onclick="openFolder('postJob')"><span>📄</span><small>Post Job</small></button>
+<button onclick="openFolder('attention')"><span>📣</span><small>Attention</small></button>
+<button onclick="openFolder('shop')"><span>🛍️</span><small>Shop</small></button>
+<button onclick="openFolder('coinshop')"><span>🪙</span><small>Buy Coins</small></button></div>
+
+<h2>📁 My Patterns - Arranged</h2><div class="folders">
+<div class="folder" onclick="openFolder('wallet')"><span>💰</span><b>My Wallet</b><small id="balFolder">120 🪙</small></div>
+<div class="folder" onclick="openFolder('myjobs')"><span>💼</span><b>My Jobs</b><small id="myJobsCount">0</small></div>
+<div class="folder" onclick="openFolder('bookings')"><span>📅</span><b>My Bookings</b><small id="myBookingsCount">0</small></div>
+<div class="folder" onclick="openFolder('network')"><span>👥</span><b>My Network</b><small>People</small></div>
+<div class="folder" onclick="openFolder('rooms')"><span>💬</span><b>My Rooms</b><small>Private Chat</small></div>
+<div class="folder" onclick="openFolder('reputation')"><span>⭐</span><b>My Reputation</b><small>Trust 850</small></div>
+<div class="folder" onclick="openFolder('merit')"><span>🏆</span><b>My Merits</b><small>Top Worker</small></div>
+<div class="folder" onclick="openFolder('safety')"><span>🛡️</span><b>My Safety</b><small>Verified</small></div>
+<div class="folder" onclick="openFolder('settings')"><span>⚙️</span><b>My Settings</b><small>Profile</small></div>
+</div>
+
+<div class="section"><h3>📊 My Personal Dashboard — <span id="userNameTop2">Ada</span></h3><p style="font-size:13px">My Posts: <b id="myPostsCount">0</b> • Applications: <b id="myAppsCount">0</b> • Errands: <b id="myErrandsCount">0</b> • Notifications: <b id="myNotifCount2">0</b></p><button class="btn" onclick="openFolder('dashboard')">Open My Full Dashboard →</button></div>
+
+<h2>🔴 Live Activity Feed <span style="font-size:12px;color:#E53935">● LIVE</span></h2><div id="liveFeed"></div>
+
+<h2>OKOVERSE Jobs</h2><div id="pickedForYou"></div>
+
+<div class="section"><h3>💼 WORK — Tap To Open</h3><div class="grid2"><button onclick="openFolder('work')">Find Work<small>Folder</small></button><button onclick="openFolder('jobmarket')">Job Market<small>Apply - 2 🪙</small></button><button onclick="openFolder('errands')">Errands<small>Accept - 2 🪙</small></button><button onclick="openFolder('postVacancy')">Post Vacancy<small>- 5 🪙</small></button><button onclick="openFolder('postErrand')">Post Errand<small>- 5 🪙</small></button><button onclick="openFolder('bookings')">My Bookings<small>Track</small></button></div></div>
+
+<div class="section"><h3>🛍️ TRADE — Tap To Open</h3><div class="grid2"><button onclick="openFolder('market')">Marketplace<small>Nationwide</small></button><button onclick="openFolder('property')">Property<small>Pay seller directly</small></button><button onclick="openFolder('sell')">Sell Item<small>- 2 🪙</small></button><button onclick="openFolder('listprop')">List Property<small>- 10 🪙</small></button></div></div>
+
+<div class="section"><h3>🆘 LIVE + HELP</h3><div class="grid2"><button onclick="openFolder('rooms')">Rooms<small>Chat</small></button><button onclick="openFolder('ada')">ADA<small>AI</small></button><button onclick="openFolder('sos')">SOS Help<small>Emergency</small></button><button onclick="openFolder('verify')">Verify NIN<small>Selfie = ID</small></button></div></div>
+
+<div class="section"><h3>💰 MONEY</h3><div class="grid2"><button onclick="openFolder('wallet')">My Wallet<small><span id="balMoney">120</span> 🪙</small></button><button onclick="openFolder('coinshop')">Buy 🪙<small>1 🪙 = 200 Naira</small></button></div><p style="font-size:12px;margin-top:8px">1 🪙 = 200 Naira • Direct Pay • Employer pays Worker directly</p></div>
+
+<div class="section"><h3>👤 ME</h3><div class="grid2"><button onclick="openFolder('office')">My Office<small>Profile</small></button><button onclick="openFolder('ceo')">CEO Dashboard<small>Master</small></button><button onclick="openFolder('gm')">GM Dashboard<small>Operations</small></button><button onclick="doLogout()">Logout<small>Exit Now</small></button></div></div>
+
+</div></div>
+
+<!-- NO SOS FLOATING - Removed. SOS only INLINE in Chat. ADA is ONLY floating button. -->
+<div class="bottom"><div onclick="closeFolder()">🏠<br><b>Home</b></div><div onclick="openFolder('work')">💼<br>Work</div><div><div class="fab" onclick="openFolder('postJob')">+</div></div><div onclick="openFolder('shop')">🛍️<br>Shop</div><div onclick="openFolder('office')">👤<br>Me</div></div>
+
+<div id="toast" class="toast"></div>
+<div id="folderWin" class="folderWin"><div class="folderHead"><b id="folderTitle">Folder</b><button onclick="closeFolder()">✕ Close</button></div><div id="folderBody"></div></div>
+
+<script src="js/config.js"></script>
+<script src="js/manager.js"></script>
+<script src="js/core.js"></script>
+<script src="js/feed.js"></script>
+<script src="js/work.js"></script>
+<script src="js/trade.js"></script>
+<script src="js/money.js"></script>
+<script src="js/admin.js"></script>
+</body></html>
