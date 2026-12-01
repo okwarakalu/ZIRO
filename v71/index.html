@@ -2,134 +2,133 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>OKOVERSE - My Home - Direct Pay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OKOVERSE - Me</title>
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#F7F7F5;color:#111;padding-bottom:100px}
-  #app{max-width:520px;margin:0 auto;background:#fff;min-height:100vh}
-  .top-green{background:#0A3D2A;color:#fff;padding:22px 18px 55px;border-radius:0 0 22px 22px;display:flex;justify-content:space-between;align-items:flex-start}
-  .top-green h1{margin:0;font-size:34px}
-  .top-green p{margin:4px 0 0;font-size:15px}
-  .top-user{text-align:center}
-  .top-user img{width:58px;height:58px;border-radius:50%;border:3px solid #fff}
-  .top-user div{font-size:11px;margin-top:4px;letter-spacing:1px}
-  .sos{position:absolute;right:14px;top:138px;width:62px;height:62px;border-radius:50%;background:#E53935;color:#fff;border:3px solid #fff;font-weight:800;font-size:18px;cursor:pointer}
-  .profile{padding:18px 16px 8px;display:flex;gap:16px;position:relative}
-  .profile img{width:128px;height:128px;border-radius:50%;object-fit:cover}
-  .profile-info h2{margin:6px 0 2px;font-size:28px}
-  .profile-info p{margin:0;font-size:16px}
-  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .pill{border:1px solid #ddd;border-radius:20px;padding:6px 10px;font-size:12px;background:#fff}
-  .passport{font-size:12px;color:#444;margin-top:10px}
-  .card{background:#fff;border:1px solid #F0F0F0;border-radius:16px;padding:14px;margin:14px 16px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
-  .wallet-top{display:flex;justify-content:space-between;align-items:center}
-  .wallet-top b{font-size:20px}
-  .wallet-top span{font-size:20px;font-weight:800;color:#0A3D2A}
-  .wallet-btns{display:flex;gap:10px;margin-top:14px}
-  .wbtn{flex:1;padding:11px;border-radius:12px;border:1px solid #ddd;background:#fff;font-weight:700;font-size:15px;cursor:pointer}
-  .direct-pay{background:#E8F5E9;border:1px solid #B5E8C5;border-radius:12px;padding:12px;margin:14px 16px;font-size:14px;line-height:1.5}
-  .direct-pay b{color:#0A3D2A}
-  .row2{display:flex;gap:10px;margin:0 16px}
-  .btn-green{flex:1;background:#0A8A4A;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer}
-  .btn-white{flex:1.4;background:#fff;border:1.5px solid #111;padding:12px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer}
-  .section-title{font-size:22px;font-weight:800;margin:20px 16px 10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .merit{font-size:13px;font-weight:700;background:#FFD97A;border:1px dashed #C99A2B;padding:7px 10px;border-radius:8px}
-  .folders{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;padding:0 16px 20px}
-  .folder{background:#fff;border:1px solid #EEE;border-radius:14px;padding:14px 6px 10px;text-align:center;cursor:pointer}
-  .folder b{display:block;font-size:22px;margin-bottom:6px}
-  .folder span{font-size:12px;font-weight:600;display:block}
-  .bottom-nav{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px 0}
-  .bottom-nav button{background:none;border:none;font-size:12px;cursor:pointer}
-  .plus{width:54px;height:54px;border-radius:50%;background:#0A3D2A;color:#fff;font-size:28px;border:none;margin-top:-22px}
-  #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:#111;color:#fff;padding:10px 16px;border-radius:20px;z-index:10000;display:none;max-width:90%;text-align:center}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f2f2;padding-bottom:90px}
+.topbar{background:#0B3D2E;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.topbar b{font-size:20px;letter-spacing:1px}
+.topbar span{font-size:22px}
+.profile{background:#fff;margin:12px;border-radius:16px;padding:16px}
+.profile-top{display:flex;gap:12px;align-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;background:#0B3D2E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900}
+.badge{background:#FFC107;color:#000;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:700}
+.profile h2{font-size:18px}
+.profile p{font-size:13px;color:#555;margin-top:2px}
+.stats{display:flex;gap:8px;margin-top:14px}
+.stat{flex:1;background:#f8f8f8;border-radius:12px;padding:10px;text-align:center}
+.stat b{font-size:15px;display:block}
+.stat small{font-size:11px;color:#666}
+/* OKOPENNY COIN */
+.okopenny{position:relative;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FFD54F,#FFC107 45%,#B8860B);border:2px solid #0B3D2E;color:#0B3D2E;font-weight:900;font-size:14px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.25);vertical-align:middle}
+.okopenny::before{content:"O"}
+.okopenny::after{content:"P";position:absolute;font-size:9px;color:#fff;margin-left:1px;margin-top:1px}
+.okopenny-big{width:72px;height:72px;font-size:36px;border-width:3px}
+.okopenny-big::after{font-size:20px}
+.wallet{background:#fff;margin:12px;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center}
+.wallet-balance b{font-size:24px}
+.wallet-balance small{color:#666;font-size:12px}
+.wallet-actions{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;padding:10px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+.btn-green{background:#0B3D2E;color:#fff}
+.btn-gold{background:#FFC107;color:#000}
+.btn-outline{background:#fff;border:1px solid #ddd}
+.section{background:#fff;margin:12px;border-radius:16px;padding:16px}
+.section h3{font-size:15px;margin-bottom:4px}
+.section p{font-size:13px;color:#555;line-height:1.5}
+.folders{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.folder{background:#f8f8f8;border-radius:14px;padding:14px 6px;text-align:center;cursor:pointer}
+.folder span{font-size:24px;display:block;margin-bottom:6px}
+.folder small{font-size:11px;font-weight:700;color:#333}
+.gold-box{background:#FFF8E1;border:1px solid #FFC107;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.5}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0B3D2E;color:#fff;padding:10px 18px;border-radius:20px;z-index:9999;font-size:14px;display:none}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee}
+.bottomnav div{text-align:center;font-size:11px;color:#666}
+.bottomnav b{color:#0B3D2E}
 </style>
 </head>
 <body>
-<div id="app" style="position:relative">
-  <div class="top-green">
-    <div><h1>OKOVERSE</h1><p>My Home - Personal</p></div>
-    <div class="top-user"><img src="https://i.pravatar.cc/120?img=47"><div>ADA</div></div>
-  </div>
-  <button class="sos" onclick="goSOS()">SOS</button>
 
-  <div class="profile">
-    <img src="https://i.pravatar.cc/300?img=32">
-    <div class="profile-info">
-      <h2>Ada Okafor</h2>
-      <p>Cleaner • Abuja</p>
-      <div class="pill-row"><span class="pill">🟢 Verified • Gold Elite</span><span class="pill">⭐ Trust Score 850</span></div>
-      <div class="passport">Work Passport • OKOVERSE-NG-004872</div>
+<div class="topbar"><b>OKOVERSE</b><span>🔔 ⋮</span></div>
+
+<div class="profile">
+  <div class="profile-top">
+    <div class="avatar">A</div>
+    <div>
+      <h2>Ada Okafor <span class="badge">✓ Verified</span> <span class="badge">Gold Elite</span></h2>
+      <p>Cleaner - Abuja<br>Trust Score 850 • Work Passport OKOVERSE-NG-004872</p>
     </div>
   </div>
+  <div class="stats">
+    <div class="stat"><b>850</b><small>Trust Score</small></div>
+    <div class="stat"><b>120</b><small>Jobs</small></div>
+    <div class="stat"><b>4.9★</b><small>Rating</small></div>
+  </div>
+</div>
 
-  <div class="card">
-    <div class="wallet-top"><b>👛 Wallet</b><span>120 Okoverse Icon</span></div>
-    <div class="wallet-btns">
-      <button class="wbtn" onclick="goBuy()">⬇ Buy</button>
-      <button class="wbtn" onclick="goSend()">→ Send</button>
-      <button class="wbtn" onclick="goHistory()">🕒 History</button>
+<div class="wallet">
+  <span class="okopenny okopenny-big"></span>
+  <div class="wallet-balance">
+    <b>120</b> <small>okopennies</small><br>
+    <small>OKOVERSE • OKOPENNY</small>
+    <div class="wallet-actions">
+      <button class="btn btn-green" onclick="showToast('Buy okopenny opening...')">Buy</button>
+      <button class="btn btn-gold" onclick="showToast('Send okopenny opening...')">Send</button>
+      <button class="btn btn-outline" onclick="showToast('History opening...')">History</button>
     </div>
   </div>
+</div>
 
-  <!-- DIRECT PAY RULE - REPLACES ESCROW -->
-  <div class="direct-pay">
-    <b>💰 Direct Pay — No Escrow</b><br>
-    OKOVERSE does NOT hold your money.<br>
-    Employer pays Worker <b>directly</b> as agreed — cash, transfer, or Okoverse Icon.<br>
-    Agree price + date before work starts.
-  </div>
+<div class="section">
+  <h3>Order Physical ID Card</h3>
+  <p>Show your verified OKOVERSE ID anywhere. Delivered to you.</p>
+  <div class="gold-box"><b><span class="okopenny"></span> 100 okopennies</b> — Order Physical ID Card &nbsp; <button class="btn btn-gold" style="flex:none;padding:8px 14px" onclick="showToast('ID Card order started')">Order</button></div>
+</div>
 
-  <div class="row2">
-    <button class="btn-green" onclick="shareMerit()">🔗 Share Merit</button>
-    <button class="btn-white" onclick="orderID()">📓 Order Physical ID Card • 100 Coins</button>
-  </div>
+<div class="section">
+  <h3>OKOVERSE Direct Pay - No Escrow</h3>
+  <p>OKOVERSE does NOT hold your money. Employer pays Worker directly.</p>
+  <div class="gold-box">💰 <b>Direct Pay is ON.</b> You get paid directly by your employer. No waiting, no holding.</div>
+</div>
 
-  <div class="section-title">Merits <span class="merit">⭐ Top Worker</span><span class="merit">🛡️ Safety Hero</span><span class="merit">✨ 5-Star Streak</span></div>
-
-  <div class="section-title">Folders</div>
+<div class="section">
+  <h3>Folders</h3>
+  <p>Your personal home. Everything in one place.</p>
   <div class="folders">
-    <div class="folder" onclick="openFolder('My Wallet')"><b>👛</b><span>My Wallet</span></div>
-    <div class="folder" onclick="openFolder('My Direct Pay')"><b>💰</b><span>My Direct Pay</span></div>
-    <div class="folder" onclick="openFolder('My Jobs')"><b>💼</b><span>My Jobs</span></div>
-    <div class="folder" onclick="openFolder('My Network')"><b>🔗</b><span>My Network</span></div>
-    <div class="folder" onclick="openFolder('My Rooms')"><b>🏠</b><span>My Rooms</span></div>
-    <div class="folder" onclick="openFolder('My Rooms - Chat')"><b>💬</b><span>My Rooms</span></div>
-    <div class="folder" onclick="openFolder('My Reputation')"><b>🛡️</b><span>My Reputation</span></div>
-    <div class="folder" onclick="openFolder('My Reputation - Stars')"><b>⭐</b><span>My Reputation</span></div>
-    <div class="folder" onclick="openFolder('My Merits')"><b>🏅</b><span>My Merits</span></div>
-    <div class="folder" onclick="openFolder('My Safety')"><b>🛡️</b><span>My Safety</span></div>
-    <div class="folder" onclick="openFolder('My Safety - SOS')"><b>⚙️</b><span>My Safety</span></div>
-    <div class="folder" onclick="openFolder('My Settings')"><b>⚙️</b><span>My Settings</span></div>
+    <div class="folder" onclick="showToast('My Wallet opening...')"><span>👛</span><small>My Wallet</small></div>
+    <div class="folder" onclick="showToast('My Direct Pay opening...')"><span>💵</span><small>My Direct Pay</small></div>
+    <div class="folder" onclick="showToast('My Jobs opening...')"><span>💼</span><small>My Jobs</small></div>
+    <div class="folder" onclick="showToast('My Network opening...')"><span>👥</span><small>My Network</small></div>
+    <div class="folder" onclick="showToast('My Rooms opening...')"><span>🏠</span><small>My Rooms</small></div>
+    <div class="folder" onclick="showToast('My Reputation opening...')"><span>⭐</span><small>My Reputation</small></div>
+    <div class="folder" onclick="showToast('My Merits opening...')"><span>🏅</span><small>My Merits</small></div>
+    <div class="folder" onclick="showToast('My Safety opening...')"><span>🛡️</span><small>My Safety</small></div>
+    <div class="folder" onclick="showToast('My Settings opening...')"><span>⚙️</span><small>My Settings</small></div>
   </div>
 </div>
 
-<div class="bottom-nav">
-  <button onclick="goHome()">🏠<br>Home</button>
-  <button onclick="goWork()">💼<br>Work</button>
-  <button class="plus" onclick="goPost()">+</button>
-  <button onclick="goShop()">🛒<br>Shop</button>
-  <button onclick="goMe()">👤<br>Me</button>
+<div class="section">
+  <h3>Share Merit</h3>
+  <p>Share your good work with your network.</p>
+  <button class="btn btn-green" style="width:100%;margin-top:10px" onclick="showToast('Merit shared')">Share Merit</button>
 </div>
-<div id="toast"></div>
+
+<div id="toast" class="toast"></div>
+
+<div class="bottomnav">
+  <div><b>🏠<br>Home</b></div><div>💼<br>Jobs</div><div>🏪<br>Shops</div><div>💬<br>GistHub</div><div>👤<br>Me</div>
+</div>
+
 <script>
-let balance=120;
-function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',2800)}
-function goSOS(){toast('SOS sent - OKOVERSE Safety team alerted')}
-function goBuy(){toast('Buy Okoverse Icon')}
-function goSend(){toast('Send Okoverse Icon - Direct to person')}
-function goHistory(){toast('Wallet History')}
-function shareMerit(){toast('Merit shared')}
-function orderID(){if(balance>=100){balance-=100;toast('ID Card ordered - 100 Okoverse Icon deducted. Balance: '+balance)}else{toast('Not enough Okoverse Icon')}}
-function openFolder(n){
-  if(n==='My Direct Pay'){toast('Direct Pay - Employer pays Worker directly. OKOVERSE does NOT hold money. Agree price before work.')}
-  else{toast(n+' opening...')}
+let toastTimer;
+function showToast(msg){
+  let t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ t.style.display='none'; }, 2000);
 }
-function goHome(){toast('OKOVERSE Home')}
-function goWork(){toast('OKOVERSE Work')}
-function goPost(){toast('Post - Job / Errand / Shop / Property')}
-function goShop(){toast('OKOVERSE Shop')}
-function goMe(){toast('You are already on My Home')}
 </script>
 </body>
 </html>
