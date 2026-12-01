@@ -87,11 +87,12 @@
 <div id="folderWin" class="folderWin"><div class="folderHead"><b id="folderTitle">Folder</b><button onclick="closeFolder()">✕ Close</button></div><div id="folderBody"></div></div>
 
 <script src="js/config.js"></script>
-<script src="js/manager.js"></script>
 <script src="js/core.js"></script>
+<script src="js/manager.js"></script>
 <script src="js/feed.js"></script>
 <script src="js/work.js"></script>
 <script src="js/trade.js"></script>
 <script src="js/money.js"></script>
 <script src="js/admin.js"></script>
+<script src="js/boot.js"></script>
 </body></html>
