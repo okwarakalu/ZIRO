@@ -3,132 +3,171 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OKOVERSE - Me</title>
+<title>OKOVERSE - Home</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f2f2f2;padding-bottom:90px}
-.topbar{background:#0B3D2E;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.topbar b{font-size:20px;letter-spacing:1px}
-.topbar span{font-size:22px}
-.profile{background:#fff;margin:12px;border-radius:16px;padding:16px}
-.profile-top{display:flex;gap:12px;align-items:center}
-.avatar{width:64px;height:64px;border-radius:50%;background:#0B3D2E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900}
-.badge{background:#FFC107;color:#000;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:700}
-.profile h2{font-size:18px}
-.profile p{font-size:13px;color:#555;margin-top:2px}
-.stats{display:flex;gap:8px;margin-top:14px}
-.stat{flex:1;background:#f8f8f8;border-radius:12px;padding:10px;text-align:center}
-.stat b{font-size:15px;display:block}
-.stat small{font-size:11px;color:#666}
-/* OKOPENNY COIN */
-.okopenny{position:relative;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FFD54F,#FFC107 45%,#B8860B);border:2px solid #0B3D2E;color:#0B3D2E;font-weight:900;font-size:14px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.25);vertical-align:middle}
-.okopenny::before{content:"O"}
-.okopenny::after{content:"P";position:absolute;font-size:9px;color:#fff;margin-left:1px;margin-top:1px}
-.okopenny-big{width:72px;height:72px;font-size:36px;border-width:3px}
-.okopenny-big::after{font-size:20px}
-.wallet{background:#fff;margin:12px;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center}
-.wallet-balance b{font-size:24px}
-.wallet-balance small{color:#666;font-size:12px}
-.wallet-actions{display:flex;gap:8px;margin-top:10px}
-.btn{flex:1;padding:10px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
-.btn-green{background:#0B3D2E;color:#fff}
-.btn-gold{background:#FFC107;color:#000}
-.btn-outline{background:#fff;border:1px solid #ddd}
-.section{background:#fff;margin:12px;border-radius:16px;padding:16px}
-.section h3{font-size:15px;margin-bottom:4px}
-.section p{font-size:13px;color:#555;line-height:1.5}
-.folders{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
-.folder{background:#f8f8f8;border-radius:14px;padding:14px 6px;text-align:center;cursor:pointer}
-.folder span{font-size:24px;display:block;margin-bottom:6px}
-.folder small{font-size:11px;font-weight:700;color:#333}
-.gold-box{background:#FFF8E1;border:1px solid #FFC107;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.5}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0B3D2E;color:#fff;padding:10px 18px;border-radius:20px;z-index:9999;font-size:14px;display:none}
-.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee}
-.bottomnav div{text-align:center;font-size:11px;color:#666}
-.bottomnav b{color:#0B3D2E}
+body{background:#F6F6F3;padding-bottom:110px}
+.header{background:#1B5E3F;border-radius:0 0 24px 24px;padding:18px 16px 20px;display:flex;justify-content:space-between;align-items:center;color:#fff;position:sticky;top:0;z-index:50}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-mark{width:44px;height:44px;border-radius:50%;background:#FFC107;color:#1B5E3F;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;border:3px solid #FFD54F;position:relative}
+.logo-mark:after{content:"P";position:absolute;font-size:12px;color:#fff;margin-left:2px;margin-top:2px}
+.logo b{font-size:28px;letter-spacing:1px}
+.logo small{font-size:12px;color:#FFC107;font-weight:700}
+.top-right{display:flex;gap:10px;align-items:center}
+.coin-pill{background:#2E7D52;border:1px solid #FFC107;color:#FFC107;padding:6px 12px;border-radius:20px;font-weight:800;display:flex;gap:6px;align-items:center}
+.coin{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FFD54F,#FFC107 45%,#B8860B);border:2px solid #0B3D2E;color:#0B3D2E;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;position:relative}
+.coin:after{content:"P";position:absolute;font-size:8px;color:#fff;margin-left:1px;margin-top:1px}
+.coin:before{content:"O"}
+.bell{font-size:24px}
+.wrap{padding:14px 16px}
+.search{background:#fff;border-radius:14px;padding:14px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06);color:#777}
+.search input{border:none;outline:none;width:100%;font-size:15px}
+.ada{display:flex;gap:12px;margin-top:16px;align-items:center}
+.ada img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #1B5E3F}
+.ada-card{background:#fff;flex:1;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.ada-card b{font-size:20px}
+.ada-card p{font-size:14px;color:#333;margin-top:4px}
+h2{font-size:22px;margin:22px 0 12px}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.quick div{background:#fff;border-radius:14px;padding:12px 4px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer}
+.quick span{font-size:26px;display:block}
+.quick small{font-size:11px;font-weight:700}
+.jobs-head{display:flex;justify-content:space-between;align-items:center}
+.jobs-head a{color:#1B5E3F;font-weight:700;text-decoration:none;font-size:14px}
+.card{background:#fff;border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:pointer}
+.card img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.badge{position:relative}
+.badge i{position:absolute;top:-4px;right:-4px;background:#C9A227;color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-style:normal}
+.trust{background:#1B5E3F;color:#fff;font-size:11px;padding:3px 8px;border-radius:20px;display:inline-block;margin-top:6px}
+.card h3{font-size:17px}
+.card p{font-size:13px;color:#555}
+.score{background:#D6EADF;color:#1B5E3F;font-weight:800;padding:8px 12px;border-radius:10px}
+.section{background:#fff;border-radius:16px;padding:14px;margin-top:14px}
+.section h3{font-size:16px;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 button{background:#F6F6F3;border:1px solid #eee;border-radius:12px;padding:14px;font-weight:700;cursor:pointer}
+.hidden{display:none}
+.sos{position:fixed;bottom:92px;right:16px;width:64px;height:64px;border-radius:50%;background:#E53935;color:#fff;border:none;font-weight:900;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.3);z-index:60}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0 18px;border-top:1px solid #eee;z-index:60}
+.bottom div{text-align:center;font-size:11px;color:#777;cursor:pointer}
+.bottom b{color:#1B5E3F}
+.fab{width:52px;height:52px;background:#0B3D2E;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin-top:-26px}
+.toast{position:fixed;bottom:170px;left:50%;transform:translateX(-50%);background:#0B3D2E;color:#fff;padding:10px 18px;border-radius:20px;display:none;z-index:99}
 </style>
 </head>
 <body>
 
-<div class="topbar"><b>OKOVERSE</b><span>🔔 ⋮</span></div>
+<!-- HEADER - Like your photo -->
+<div class="header">
+  <div class="logo"><div class="logo-mark">O</div><div><b>OKOVERSE</b><br><small>V8 • No Escrow</small></div></div>
+  <div class="top-right"><div class="coin-pill"><span class="coin"></span> 120</div><div class="bell">🔔</div></div>
+</div>
 
-<div class="profile">
-  <div class="profile-top">
-    <div class="avatar">A</div>
-    <div>
-      <h2>Ada Okafor <span class="badge">✓ Verified</span> <span class="badge">Gold Elite</span></h2>
-      <p>Cleaner - Abuja<br>Trust Score 850 • Work Passport OKOVERSE-NG-004872</p>
-    </div>
+<div class="wrap">
+  <!-- SEARCH - Same algorithm: searches jobs, errands, market, property -->
+  <div class="search">🔍 <input id="search" placeholder="Search jobs, services, people..." oninput="doSearch(this.value)"></div>
+
+  <!-- ADA - Was CHIOMA in photo, now ADA in OKOVERSE -->
+  <div class="ada">
+    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200" alt="ADA">
+    <div class="ada-card"><b>ADA</b><p>Hello Ada I am ADA.</p><small style="color:#1B5E3F;font-weight:700" onclick="openPage('ada')">Tap to chat with ADA →</small></div>
   </div>
-  <div class="stats">
-    <div class="stat"><b>850</b><small>Trust Score</small></div>
-    <div class="stat"><b>120</b><small>Jobs</small></div>
-    <div class="stat"><b>4.9★</b><small>Rating</small></div>
+
+  <!-- QUICK ACTIONS - All lead to real portals -->
+  <h2>Quick actions</h2>
+  <div class="quick">
+    <div onclick="openPage('work')"><span>💼</span><small>Find Work</small></div>
+    <div onclick="openPage('postJob')"><span>📄</span><small>Post Job</small></div>
+    <div onclick="openPage('attention')"><span>📣</span><small>Attention</small></div>
+    <div onclick="openPage('shop')"><span>🛍️</span><small>Shop</small></div>
+    <div onclick="openPage('coinshop')"><span class="coin"></span><small>Buy Coins</small></div>
   </div>
-</div>
 
-<div class="wallet">
-  <span class="okopenny okopenny-big"></span>
-  <div class="wallet-balance">
-    <b>120</b> <small>okopennies</small><br>
-    <small>OKOVERSE • OKOPENNY</small>
-    <div class="wallet-actions">
-      <button class="btn btn-green" onclick="showToast('Buy okopenny opening...')">Buy</button>
-      <button class="btn btn-gold" onclick="showToast('Send okopenny opening...')">Send</button>
-      <button class="btn btn-outline" onclick="showToast('History opening...')">History</button>
-    </div>
+  <!-- JOBS - From your video: Live Workers 4, Jobs Open 1 -->
+  <div class="jobs-head"><h2>OKOVERSE jobs</h2><a href="#" onclick="openPage('work');return false">3 available</a></div>
+
+  <div id="jobList">
+    <div class="card" onclick="openPage('chat')"><div class="badge"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200"><i>👑</i></div><div style="flex:1"><h3>Ada Okafor</h3><p>Driver • Abuja</p><span class="trust">✓ Trust Badge</span></div><div class="score">92%</div></div>
+    <div class="card" onclick="openPage('chat')"><div class="badge"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200"><i>👑</i></div><div style="flex:1"><h3>Emeka Okonkwo</h3><p>Cleaner • Lagos</p><span class="trust">✓ Trust Badge</span></div><div></div></div>
+    <div class="card" onclick="openPage('chat')"><div class="badge"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200"><i>👑</i></div><div style="flex:1"><h3>Fatima Bello</h3><p>Designer • Enugu</p><span class="trust">✓ Trust Badge</span></div><div></div></div>
   </div>
+
+  <!-- SYSTEM SECTIONS - Same as video, collapsed under design -->
+  <div class="section" id="workSec"><h3>📁 WORK — Tap to Open</h3><div class="grid2">
+    <button onclick="openPage('work')">Find Work</button><button onclick="openPage('jobmarket')">Job Market</button>
+    <button onclick="openPage('errands')">Errands</button><button onclick="openPage('postVacancy')">Post Vacancy - 5 okopennies</button>
+    <button onclick="openPage('postErrand')">Post Errand - 5 okopennies</button><button onclick="openPage('bookings')">My Bookings</button>
+  </div></div>
+
+  <div class="section"><h3>🛍️ TRADE — Tap to Open</h3><div class="grid2">
+    <button onclick="openPage('market')">Marketplace</button><button onclick="openPage('property')">Property</button>
+    <button onclick="openPage('sell')">Sell Item - 2 okopennies</button><button onclick="openPage('listprop')">List Property - 10 okopennies</button>
+  </div></div>
+
+  <div class="section"><h3>🆘 LIVE + HELP</h3><div class="grid2">
+    <button onclick="openPage('rooms')">Rooms</button><button onclick="openPage('ada')">ADA</button>
+    <button onclick="openPage('sos')">SOS Help</button><button onclick="openPage('verify')">Verify NIN</button>
+  </div></div>
+
+  <div class="section"><h3>💰 MONEY</h3><div class="grid2">
+    <button onclick="openPage('wallet')">My Wallet - <span class="coin"></span> 120</button><button onclick="openPage('coinshop')">Buy okopenny</button>
+  </div><p style="font-size:12px;color:#666;margin-top:8px">1 okopenny = 50 Naira • Direct Pay - No Escrow • Employer pays Worker directly</p></div>
+
+  <div class="section"><h3>👤 ME</h3><div class="grid2">
+    <button onclick="openPage('office')">My Office</button><button onclick="openPage('ceo')">CEO Dashboard</button>
+    <button onclick="openPage('gm')">GM Dashboard</button><button onclick="openPage('logout')">Logout</button>
+  </div></div>
+
+  <div id="pageBox" class="section hidden"></div>
 </div>
 
-<div class="section">
-  <h3>Order Physical ID Card</h3>
-  <p>Show your verified OKOVERSE ID anywhere. Delivered to you.</p>
-  <div class="gold-box"><b><span class="okopenny"></span> 100 okopennies</b> — Order Physical ID Card &nbsp; <button class="btn btn-gold" style="flex:none;padding:8px 14px" onclick="showToast('ID Card order started')">Order</button></div>
-</div>
+<button class="sos" onclick="openPage('sos')">⊕<br>SOS</button>
 
-<div class="section">
-  <h3>OKOVERSE Direct Pay - No Escrow</h3>
-  <p>OKOVERSE does NOT hold your money. Employer pays Worker directly.</p>
-  <div class="gold-box">💰 <b>Direct Pay is ON.</b> You get paid directly by your employer. No waiting, no holding.</div>
+<div class="bottom">
+  <div onclick="showHome()"><b>🏠<br>Home</b></div>
+  <div onclick="openPage('work')">💼<br>Work</div>
+  <div><div class="fab" onclick="openPage('postJob')">+</div></div>
+  <div onclick="openPage('shop')">🛍️<br>Shop</div>
+  <div onclick="openPage('office')">👤<br>Me</div>
 </div>
-
-<div class="section">
-  <h3>Folders</h3>
-  <p>Your personal home. Everything in one place.</p>
-  <div class="folders">
-    <div class="folder" onclick="showToast('My Wallet opening...')"><span>👛</span><small>My Wallet</small></div>
-    <div class="folder" onclick="showToast('My Direct Pay opening...')"><span>💵</span><small>My Direct Pay</small></div>
-    <div class="folder" onclick="showToast('My Jobs opening...')"><span>💼</span><small>My Jobs</small></div>
-    <div class="folder" onclick="showToast('My Network opening...')"><span>👥</span><small>My Network</small></div>
-    <div class="folder" onclick="showToast('My Rooms opening...')"><span>🏠</span><small>My Rooms</small></div>
-    <div class="folder" onclick="showToast('My Reputation opening...')"><span>⭐</span><small>My Reputation</small></div>
-    <div class="folder" onclick="showToast('My Merits opening...')"><span>🏅</span><small>My Merits</small></div>
-    <div class="folder" onclick="showToast('My Safety opening...')"><span>🛡️</span><small>My Safety</small></div>
-    <div class="folder" onclick="showToast('My Settings opening...')"><span>⚙️</span><small>My Settings</small></div>
-  </div>
-</div>
-
-<div class="section">
-  <h3>Share Merit</h3>
-  <p>Share your good work with your network.</p>
-  <button class="btn btn-green" style="width:100%;margin-top:10px" onclick="showToast('Merit shared')">Share Merit</button>
-</div>
-
 <div id="toast" class="toast"></div>
 
-<div class="bottomnav">
-  <div><b>🏠<br>Home</b></div><div>💼<br>Jobs</div><div>🏪<br>Shops</div><div>💬<br>GistHub</div><div>👤<br>Me</div>
-</div>
-
 <script>
-let toastTimer;
-function showToast(msg){
-  let t = document.getElementById('toast');
-  t.textContent = msg;
-  t.style.display = 'block';
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>{ t.style.display='none'; }, 2000);
+let toastT;
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',2000)}
+function showHome(){document.getElementById('pageBox').classList.add('hidden');toast('Home')}
+function doSearch(v){ if(!v) return; toast('Searching: '+v) }
+// EVERY BUTTON -> REAL PORTAL - Same algorithm as your video
+function openPage(p){
+  let box=document.getElementById('pageBox'); box.classList.remove('hidden'); box.scrollIntoView({behavior:'smooth'});
+  const pages={
+    work:'<h3>Find Work</h3><p>Jobs + Errands in Abuja. Tap Job Market or Errands above.</p>',
+    postJob:'<h3>Post Job - 5 okopennies</h3><p>Balance: 120</p><input placeholder="Job Title" style="width:100%;padding:10px;margin:6px 0"><button onclick="toast(\'Job Posted -5 okopennies\')" style="width:100%;padding:12px;background:#0B3D2E;color:#fff;border:none;border-radius:10px">Post Job - Deduct 5 okopennies</button>',
+    jobmarket:'<h3>Job Market - Vacancies</h3><p>Apply costs 2 okopennies to stop spam.</p><p><b>Cleaner Needed - Wuse 2</b><br>Clean 3-bed flat, 2 days<br>Salary: 30000 Naira - Employer: Ada Okafor - Applicants: 0</p><button onclick="toast(\'Applied -2 okopennies\')">Apply - 2 okopennies</button>',
+    errands:'<h3>Errands</h3><p>Accept costs 2 okopennies. Private Room opens on Accept.</p><p><b>Deliver document Nyanya to Wuse</b><br>Price: 5000 Naira - Employer: Ada Okafor - Status: Open</p><button onclick="toast(\'Errand Accepted -2 okopennies\')">Accept - 2 okopennies</button>',
+    postVacancy:'<h3>Post Vacancy - 5 okopennies</h3><input placeholder="Job Title e.g. Cleaner Needed" style="width:100%;padding:10px;margin:6px 0"><input placeholder="Description" style="width:100%;padding:10px;margin:6px 0"><input placeholder="Salary in Naira" style="width:100%;padding:10px;margin:6px 0"><select style="width:100%;padding:10px"><option>Wuse 2</option><option>Garki</option><option>Maitama</option><option>Kubwa</option><option>Lugbe</option><option>Gwarinpa</option></select><button onclick="toast(\'Vacancy Posted -5 okopennies\')" style="width:100%;padding:12px;background:#0B3D2E;color:#fff;border:none;border-radius:10px;margin-top:8px">Post Vacancy - Deduct 5 okopennies</button>',
+    postErrand:'<h3>Post Errand - 5 okopennies</h3><input placeholder="What to deliver?" style="width:100%;padding:10px;margin:6px 0"><input placeholder="Pick-up e.g. Nyanya" style="width:100%;padding:10px;margin:6px 0"><input placeholder="Drop-off e.g. Wuse 2" style="width:100%;padding:10px;margin:6px 0"><input placeholder="Price in Naira" style="width:100%;padding:10px;margin:6px 0"><button onclick="toast(\'Errand Posted -5 okopennies\')" style="width:100%;padding:12px;background:#0B3D2E;color:#fff;border:none;border-radius:10px">Post Errand - Deduct 5 okopennies</button>',
+    bookings:'<h3>My Bookings</h3><p>No bookings yet.</p>',
+    market:'<h3>Marketplace</h3><p>Buy and sell anything in Abuja. No Escrow - Pay seller directly.</p><p>No items yet. Be first to sell.</p><button onclick="openPage(\'sell\')">Sell Item - 2 okopennies</button>',
+    property:'<h3>Property Resell</h3><p>Buy property, resell for profit. No Escrow - Pay seller directly.</p><p>No properties yet. Be first to post.</p><button onclick="openPage(\'listprop\')">Post Property - 10 okopennies</button>',
+    sell:'<h3>Sell Item - 2 okopennies</h3><input placeholder="Item e.g. iPhone 12 - Neatly Used" style="width:100%;padding:10px;margin:6px 0"><select style="width:100%;padding:10px"><option>Phone</option><option>Fashion</option><option>Home</option><option>Electronics</option><option>Car</option><option>Other</option></select><select style="width:100%;padding:10px;margin-top:6px"><option>Wuse 2</option><option>Garki</option><option>Maitama</option></select><input placeholder="Price - numbers only e.g. 150000" style="width:100%;padding:10px;margin:6px 0"><button onclick="toast(\'Item Posted -2 okopennies\')" style="width:100%;padding:12px;background:#0B3D2E;color:#fff;border:none;border-radius:10px">Post Item - Deduct 2 okopennies</button><p style="font-size:12px">Do NOT type comma or Naira sign. Just numbers.</p>',
+    listprop:'<h3>Post Property - 10 okopennies</h3><input placeholder="Title e.g. 3-Bed Flat Wuse 2" style="width:100%;padding:10px;margin:6px 0"><select style="width:100%;padding:10px"><option>Flat</option><option>House</option><option>Land</option><option>Shop</option><option>Office</option></select><input placeholder="Price - numbers only e.g. 2500000" style="width:100%;padding:10px;margin:6px 0"><button onclick="toast(\'Property Posted -10 okopennies\')" style="width:100%;padding:12px;background:#0B3D2E;color:#fff;border:none;border-radius:10px">Post Property - Deduct 10 okopennies</button>',
+    rooms:'<h3>Rooms</h3><p>Private Rooms - Verified only.</p>',
+    ada:'<h3>ADA - Chat</h3><p>Hello Ada I am ADA. How can I help?</p><input placeholder="Type message..." style="width:100%;padding:10px"><button onclick="toast(\'Message sent to ADA\')" style="width:100%;padding:12px;background:#0B3D2E;color:#fff;border:none;border-radius:10px;margin-top:8px">Send Message</button>',
+    chat:'<h3>Chat</h3><p><b>Ada Okafor - Cleaner</b><br>Private Room - Verified</p><input placeholder="Type message..." style="width:100%;padding:10px"><button onclick="toast(\'Message sent\')" style="width:100%;padding:12px;background:#0B3D2E;color:#fff;border:none;border-radius:10px;margin-top:8px">Send Message</button><button onclick="toast(\'SOS sent\')" style="width:100%;padding:12px;background:#E53935;color:#fff;border:none;border-radius:10px;margin-top:8px">SOS</button>',
+    sos:'<h3>SOS Help</h3><p>Emergency help. Your location will be shared with Safety Admin - Chidi.</p><button onclick="toast(\'SOS sent to Safety\')" style="width:100%;padding:12px;background:#E53935;color:#fff;border:none;border-radius:10px">Send SOS</button>',
+    verify:'<h3>Sign Up - Verification</h3><p style="color:red;font-size:13px">RULE: Selfie face MUST match ID face. If not, you will be REJECTED.</p><input placeholder="Phone" style="width:100%;padding:10px;margin:6px 0"><input placeholder="NIN - 11 digits" style="width:100%;padding:10px"><button onclick="toast(\'Verification submitted\')" style="width:100%;padding:12px;background:#0B3D2E;color:#fff;border:none;border-radius:10px;margin-top:8px">Submit Verification</button>',
+    wallet:'<h3>My Wallet</h3><p><span class="coin"></span> <b>120 okopennies</b><br>1 okopenny = 50 Naira</p><button onclick="openPage(\'coinshop\')">Buy okopenny</button>',
+    coinshop:'<h3>Coin Shop - Buy okopenny</h3><p>Wallet: 120 okopennies<br>1 okopenny = 50 Naira<br>Payment: PLACEHOLDER KEY - Demo Only</p><p>Starter - 50 okopennies - 7500 Naira<br>Popular - 130 okopennies - 6000 Naira<br>Pro - 450 okopennies - 20000 Naira<br>Business - 1150 okopennies - 50000 Naira</p><p>Pay With: Flutterwave | Card | Transfer | USSD - No Escrow</p><button onclick="toast(\'Enter valid email\')">Buy 50 okopennies</button>',
+    office:'<h3>My Office - Profile</h3><p><b>CEO</b><br>CEO - Abuja - Verified - Gold Elite - Trust 850<br>ID: OKOVERSE-NG-004872<br>115 okopennies</p><p>Merits: Top Worker - Safety Hero - 5-Star Streak</p><button onclick="openPage(\'ceo\')">CEO DASHBOARD - Master Admin</button>',
+    ceo:'<h3>Master Dashboard - ADA Super Admin</h3><p>CEO: CEO - No Escrow<br>Live Users: 4<br>Jobs Open: 1<br>Errands: 1<br>Pending Verify: 0</p><button onclick="toast(\'Safety Admin - Chidi\')">Safety</button> <button onclick="toast(\'Finance Admin - Ngozi\')">Finance</button> <button onclick="toast(\'Support Admin - ADA\')">Support</button> <button onclick="toast(\'Rooms Admin - Blessing\')">Rooms</button> <button onclick="toast(\'Content Admin - Tunde\')">Content</button>',
+    gm:'<h3>GM Dashboard</h3><p>General Manager - Manage operations</p>',
+    attention:'<h3>Attention</h3><p>Announcements from OKOVERSE</p>',
+    shop:'<h3>Shop</h3><p>Marketplace + Property Shop</p><button onclick="openPage(\'market\')">Open Marketplace</button>',
+    logout:'<h3>Logout</h3><button onclick="toast(\'Logged out\')">Logout</button>'
+  };
+  box.innerHTML = pages[p] || '<h3>Opening...</h3>';
 }
 </script>
 </body>
-</html>
+  </html>
