@@ -1,98 +1,56 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OKOVERSE V8 - v72</title>
-<link rel="stylesheet" href="css/style.css">
-</head><body>
-
-<!-- LOGIN - Covers everything when logged out. Fix for Logout Bug -->
-<div id="loginScreen" class="login show">
-<div class="loginBox">
-<div style="font-size:48px">🪙</div>
-<h2>OKOVERSE</h2><p>Work • Trade • Earn</p>
-<p style="font-size:12px;color:#666">Sign Up = Become A Worker Automatically</p>
-<input id="loginName" class="field" placeholder="Your Full Name">
-<select id="loginRole" class="field"><option>Worker</option><option>Employer</option><option>CEO</option></select>
-<select id="loginSkill" class="field"><option>Cleaner</option><option>Plumber</option><option>Driver</option><option>Cook</option><option>Electrician</option><option>Carpenter</option><option>Nanny</option><option>Security</option><option>Designer</option></select>
-<input id="loginPhone" class="field" placeholder="Phone - Type valid phone">
-<input id="loginNIN" class="field" placeholder="NIN - 11 digits">
-<input class="field" placeholder="PIN" type="password">
-<label style="font-size:12px"><input type="checkbox" id="agreeTerms"> I Agree to Terms</label>
-<button class="btn" onclick="doLogin()">Login / Sign Up - Become A Worker</button>
-<p style="font-size:11px;color:#E53935;margin-top:8px">RULE: Selfie face MUST match ID face. If not, REJECTED.</p>
-</div></div>
-
-<div id="app">
-<div class="header">
-<div class="logo"><div class="logo-mark" id="userPhotoCircle">O</div><div><b>OKOVERSE</b><br><small>Work • Trade • Earn</small></div></div>
-<div style="display:flex;gap:10px;align-items:center">
-<div class="coin-pill"><span class="coin">🪙</span> <span id="balTop">120</span></div>
-<div class="bellWrap" onclick="openFolder('notifications')">🔔<span id="notifCount" class="notifDot" style="display:none">0</span></div>
-</div></div>
-
-<div class="wrap">
-<!-- PRIVATE PROFILE HOMEPAGE -->
-<div class="section" style="display:flex;gap:12px;align-items:center">
-<img id="userPhotoLarge" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #1B5E3F">
-<div><h3>Hi <span id="userNameTop">Ada</span> - Verified - Trusted</h3><p style="font-size:12px;color:#666">Gold Elite • Trust 850<br>Work Passport: OKOVERSE-NG-004872<br>Location: <span id="userLocationTop">Abuja - Wuse 2</span></p></div>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZIRO</title>
+<style>
+body{font-family:Arial,sans-serif;background:#050508;color:#fff;margin:0;min-height:100vh}
+.box{max-width:380px;margin:0 auto;padding:20px}
+.card{background:#12121c;border:1px solid #222;border-radius:20px;padding:28px;text-align:center;margin-top:40px}
+h1{font-size:42px;margin:0;letter-spacing:2px}
+p{color:#9aa0b0}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a2a3a;background:#0a0a12;color:#fff;font-size:16px;margin-bottom:12px;box-sizing:border-box}
+button{border:0;border-radius:12px;padding:14px;font-weight:700;font-size:16px;width:100%;cursor:pointer}
+.green{background:#00d084;color:#000}
+.ghost{background:#222;color:#fff;margin-top:10px}
+.wallet{background:#12121c;border:1px solid #222;border-radius:16px;padding:16px;margin:14px 0}
+.wallet b{font-size:26px;color:#00d084}
+.item{background:#12121c;border:1px solid #222;border-radius:16px;padding:14px;margin-bottom:12px}
+.hidden{display:none}
+</style></head>
+<body>
+<div class="box">
+<div id="login" class="card">
+<h1>ZIRO</h1>
+<p>Work. Hustle. Get Paid.</p>
+<input id="name" placeholder="Your name">
+<input id="phone" placeholder="Phone number">
+<button class="green" onclick="enter()">Enter ZIRO</button>
+<button class="ghost" onclick="enter()">Continue as Guest</button>
+<p style="font-size:12px">v72 - Fixed standalone version</p>
 </div>
 
-<div class="search">🔍 <input id="searchInput" placeholder="Search jobs, errands, market, property..." oninput="doSearch(this.value)"></div>
-
-<div class="ada"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200"><div class="ada-card"><b>ADA</b><p>Hello Ada I am ADA.</p><span style="color:#0B5E3F;font-weight:800" onclick="openFolder('ada')">Tap to chat with ADA →</span></div></div>
-
-<div class="stats"><div><b id="statWorkers">4</b><small>Live Workers</small></div><div><b id="statJobs">1</b><small>Jobs Open</small></div><div><b id="statErrands">1</b><small>Errands Open</small></div><div><b id="balStat">120</b><small>🪙 Balance</small></div></div>
-
-<h2>Quick actions</h2><div class="quick">
-<button onclick="openFolder('work')"><span>💼</span><small>Find Work</small></button>
-<button onclick="openFolder('postJob')"><span>📄</span><small>Post Job</small></button>
-<button onclick="openFolder('attention')"><span>📣</span><small>Attention</small></button>
-<button onclick="openFolder('shop')"><span>🛍️</span><small>Shop</small></button>
-<button onclick="openFolder('coinshop')"><span>🪙</span><small>Buy Coins</small></button></div>
-
-<h2>📁 My Patterns - Arranged</h2><div class="folders">
-<div class="folder" onclick="openFolder('wallet')"><span>💰</span><b>My Wallet</b><small id="balFolder">120 🪙</small></div>
-<div class="folder" onclick="openFolder('myjobs')"><span>💼</span><b>My Jobs</b><small id="myJobsCount">0</small></div>
-<div class="folder" onclick="openFolder('bookings')"><span>📅</span><b>My Bookings</b><small id="myBookingsCount">0</small></div>
-<div class="folder" onclick="openFolder('network')"><span>👥</span><b>My Network</b><small>People</small></div>
-<div class="folder" onclick="openFolder('rooms')"><span>💬</span><b>My Rooms</b><small>Private Chat</small></div>
-<div class="folder" onclick="openFolder('reputation')"><span>⭐</span><b>My Reputation</b><small>Trust 850</small></div>
-<div class="folder" onclick="openFolder('merit')"><span>🏆</span><b>My Merits</b><small>Top Worker</small></div>
-<div class="folder" onclick="openFolder('safety')"><span>🛡️</span><b>My Safety</b><small>Verified</small></div>
-<div class="folder" onclick="openFolder('settings')"><span>⚙️</span><b>My Settings</b><small>Profile</small></div>
+<div id="app" class="hidden">
+<h1 style="font-size:26px">ZIRO 👋</h1>
+<p id="welcome">Welcome</p>
+<div class="wallet">Wallet Balance<br><b>₦0.00</b><br><span style="color:#9aa0b0;font-size:13px">Complete tasks to earn</span></div>
+<div class="item"><b>🔥 Today's Tasks</b><br><span style="color:#9aa0b0">Tasks will load here. v72 is live.</span></div>
+<div class="item"><b>📢 Feed</b><br><span style="color:#9aa0b0">Welcome to ZIRO v72. Login works.</span></div>
+<button class="ghost" onclick="logout()">Logout</button>
 </div>
-
-<div class="section"><h3>📊 My Personal Dashboard — <span id="userNameTop2">Ada</span></h3><p style="font-size:13px">My Posts: <b id="myPostsCount">0</b> • Applications: <b id="myAppsCount">0</b> • Errands: <b id="myErrandsCount">0</b> • Notifications: <b id="myNotifCount2">0</b></p><button class="btn" onclick="openFolder('dashboard')">Open My Full Dashboard →</button></div>
-
-<h2>🔴 Live Activity Feed <span style="font-size:12px;color:#E53935">● LIVE</span></h2><div id="liveFeed"></div>
-
-<h2>OKOVERSE Jobs</h2><div id="pickedForYou"></div>
-
-<div class="section"><h3>💼 WORK — Tap To Open</h3><div class="grid2"><button onclick="openFolder('work')">Find Work<small>Folder</small></button><button onclick="openFolder('jobmarket')">Job Market<small>Apply - 2 🪙</small></button><button onclick="openFolder('errands')">Errands<small>Accept - 2 🪙</small></button><button onclick="openFolder('postVacancy')">Post Vacancy<small>- 5 🪙</small></button><button onclick="openFolder('postErrand')">Post Errand<small>- 5 🪙</small></button><button onclick="openFolder('bookings')">My Bookings<small>Track</small></button></div></div>
-
-<div class="section"><h3>🛍️ TRADE — Tap To Open</h3><div class="grid2"><button onclick="openFolder('market')">Marketplace<small>Nationwide</small></button><button onclick="openFolder('property')">Property<small>Pay seller directly</small></button><button onclick="openFolder('sell')">Sell Item<small>- 2 🪙</small></button><button onclick="openFolder('listprop')">List Property<small>- 10 🪙</small></button></div></div>
-
-<div class="section"><h3>🆘 LIVE + HELP</h3><div class="grid2"><button onclick="openFolder('rooms')">Rooms<small>Chat</small></button><button onclick="openFolder('ada')">ADA<small>AI</small></button><button onclick="openFolder('sos')">SOS Help<small>Emergency</small></button><button onclick="openFolder('verify')">Verify NIN<small>Selfie = ID</small></button></div></div>
-
-<div class="section"><h3>💰 MONEY</h3><div class="grid2"><button onclick="openFolder('wallet')">My Wallet<small><span id="balMoney">120</span> 🪙</small></button><button onclick="openFolder('coinshop')">Buy 🪙<small>1 🪙 = 200 Naira</small></button></div><p style="font-size:12px;margin-top:8px">1 🪙 = 200 Naira • Direct Pay • Employer pays Worker directly</p></div>
-
-<div class="section"><h3>👤 ME</h3><div class="grid2"><button onclick="openFolder('office')">My Office<small>Profile</small></button><button onclick="openFolder('ceo')">CEO Dashboard<small>Master</small></button><button onclick="openFolder('gm')">GM Dashboard<small>Operations</small></button><button onclick="doLogout()">Logout<small>Exit Now</small></button></div></div>
-
-</div></div>
-
-<!-- NO SOS FLOATING - Removed. SOS only INLINE in Chat. ADA is ONLY floating button. -->
-<div class="bottom"><div onclick="closeFolder()">🏠<br><b>Home</b></div><div onclick="openFolder('work')">💼<br>Work</div><div><div class="fab" onclick="openFolder('postJob')">+</div></div><div onclick="openFolder('shop')">🛍️<br>Shop</div><div onclick="openFolder('office')">👤<br>Me</div></div>
-
-<div id="toast" class="toast"></div>
-<div id="folderWin" class="folderWin"><div class="folderHead"><b id="folderTitle">Folder</b><button onclick="closeFolder()">✕ Close</button></div><div id="folderBody"></div></div>
-
-<script src="js/config.js"></script>
-<script src="js/core.js"></script>
-<script src="js/manager.js"></script>
-<script src="js/feed.js"></script>
-<script src="js/work.js"></script>
-<script src="js/trade.js"></script>
-<script src="js/money.js"></script>
-<script src="js/admin.js"></script>
-<script src="js/boot.js"></script>
+</div>
+<script>
+function enter(){
+var n=document.getElementById('name').value||'Guest';
+localStorage.setItem('ziro_name',n);
+document.getElementById('login').classList.add('hidden');
+document.getElementById('app').classList.remove('hidden');
+document.getElementById('welcome').textContent='Welcome, '+n;
+}
+function logout(){
+localStorage.removeItem('ziro_name');
+document.getElementById('app').classList.add('hidden');
+document.getElementById('login').classList.remove('hidden');
+}
+var saved=localStorage.getItem('ziro_name');
+if(saved){document.getElementById('name').value=saved;enter();}
+</script>
 </body></html>
